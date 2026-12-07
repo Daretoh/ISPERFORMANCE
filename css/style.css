@@ -4660,3 +4660,14 @@ table.cmp { border-collapse: collapse; width: 100%; min-width: 640px; font-size:
   border-radius: var(--radius); padding: 30px 24px;
 }
 .det-clientes-img img { width:100%; height:auto; display:block; }
+
+/* ---- Tienda: fotos del catálogo de ISgestión ---- */
+.equipo-card-img, .detalle-img-main { background: #f1f1f1; }
+.equipo-card-img img { object-fit: contain; transform: scale(1.05); }
+.detalle-img-main img { transform: scale(1.05); }
+.compat-tag { max-width: 100%; white-space: normal; }
+.equipo-calce { font-size: .74rem; font-weight: 600; margin: 4px 0 12px; color: var(--gray-300); }
+.equipo-calce.si { color: var(--orange-400); }
+.catalogo-grid .equipo-card { display: flex; flex-direction: column; }
+.catalogo-grid .equipo-card-body { display: flex; flex-direction: column; flex: 1; }
+.catalogo-grid .equipo-card-footer { margin-top: auto; flex-wrap: wrap; gap: 8px; }

@@ -1,0 +1,931 @@
+{
+ "fecha": "2026-12-07",
+ "productos": [
+  {
+   "id": "retrax-one-xr",
+   "categoria": "Tapas y lonas",
+   "marca": "Retrax",
+   "seccion": "Tapas Performance",
+   "nombre": "Retrax One XR",
+   "descripcion": "Tapa retráctil manual con rieles ranurados",
+   "material": "Policarbonato",
+   "procedencia": "Estados Unidos",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/retrax-one-xr.jpg"
+   ]
+  },
+  {
+   "id": "retrax-one-mx",
+   "categoria": "Tapas y lonas",
+   "marca": "Retrax",
+   "seccion": "Tapas Performance",
+   "nombre": "Retrax One MX",
+   "descripcion": "Tapa retráctil manual",
+   "material": "Policarbonato",
+   "procedencia": "Estados Unidos",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/retrax-one-mx.jpg"
+   ]
+  },
+  {
+   "id": "lona-rigida-keko",
+   "categoria": "Tapas y lonas",
+   "marca": "Keko",
+   "seccion": "Tapas Performance",
+   "nombre": "Lona rígida Keko",
+   "descripcion": "Tapa retráctil eléctrica - manual",
+   "material": "Policarbonato",
+   "procedencia": "Brasil",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/lona-rigida-keko.jpg"
+   ]
+  },
+  {
+   "id": "bulx15-2-0-power",
+   "categoria": "Tapas y lonas",
+   "marca": "Bestwyll",
+   "seccion": "Tapas Plus",
+   "nombre": "BULX15 2.0 Power",
+   "descripcion": "Tapa retráctil eléctrica",
+   "material": "Aluminio",
+   "procedencia": "China",
+   "garantia": "Garantía 1 año",
+   "ficha": [
+    {
+     "e": "Tipo de Producto",
+     "v": "Tapa Retráctil Eléctrica"
+    },
+    {
+     "e": "Unidad de venta",
+     "v": "Unitario"
+    }
+   ],
+   "vehiculos": [
+    {
+     "marca": "Kia",
+     "modelo": "Tasman",
+     "desde": 2025,
+     "hasta": null
+    }
+   ],
+   "imagenes": [
+    "assets/catalogo/bulx15-2-0-power.jpg"
+   ]
+  },
+  {
+   "id": "bulx15-2-0",
+   "categoria": "Tapas y lonas",
+   "marca": "Bestwyll",
+   "seccion": "Tapas Plus",
+   "nombre": "BULX15 2.0",
+   "descripcion": "Tapa retráctil manual",
+   "material": "Aluminio",
+   "procedencia": "China",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/bulx15-2-0.jpg"
+   ]
+  },
+  {
+   "id": "bulx20",
+   "categoria": "Tapas y lonas",
+   "marca": "Bestwyll",
+   "seccion": "Tapas Plus",
+   "nombre": "BULX20",
+   "descripcion": "Tapa enrollable dura",
+   "material": "Paneles de aluminio",
+   "procedencia": "China",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/bulx20.jpg"
+   ]
+  },
+  {
+   "id": "bulx5-slim",
+   "categoria": "Tapas y lonas",
+   "marca": "Bestwyll",
+   "seccion": "Tapas Essentials",
+   "nombre": "BULX5 Slim",
+   "descripcion": "Tapa plegable dura",
+   "material": "Aluminio de alta resistencia",
+   "procedencia": "Estados Unidos",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/bulx5-slim.jpg"
+   ]
+  },
+  {
+   "id": "solid-fold-2-0",
+   "categoria": "Tapas y lonas",
+   "marca": "Solid Fold",
+   "seccion": "Tapas Essentials",
+   "nombre": "Solid Fold 2.0",
+   "descripcion": "Tapa plegable dura",
+   "material": "Polipropileno Heavy Duty",
+   "procedencia": "Estados Unidos",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/solid-fold-2-0.jpg"
+   ]
+  },
+  {
+   "id": "lona-maritima-flex",
+   "categoria": "Tapas y lonas",
+   "marca": "Keko",
+   "seccion": "Tapas Essentials",
+   "nombre": "Lona marítima Flex",
+   "descripcion": "Tapa enrollable manual",
+   "material": "PVC, reforzada con trama en poliéster",
+   "procedencia": "Brasil",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/lona-maritima-flex.jpg"
+   ]
+  },
+  {
+   "id": "trifold",
+   "categoria": "Tapas y lonas",
+   "marca": "IS Performance",
+   "seccion": "Tapas Essentials",
+   "nombre": "Trifold",
+   "descripcion": "Tapa plegable dura",
+   "material": "Aluminio reforzado",
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/trifold.jpg"
+   ]
+  },
+  {
+   "id": "pisadera-keko-k1",
+   "categoria": "Pisaderas",
+   "marca": "Keko",
+   "seccion": "Pisaderas Performance",
+   "nombre": "Pisadera Keko K1",
+   "descripcion": "Pisadera antideslizante",
+   "material": "Aluminio",
+   "procedencia": "Brasil",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/pisadera-keko-k1.jpg"
+   ]
+  },
+  {
+   "id": "keko-my-trip",
+   "categoria": "Pisaderas",
+   "marca": "Keko",
+   "seccion": "Pisaderas Performance",
+   "nombre": "Keko My Trip",
+   "descripcion": "Diseño exclusivo",
+   "material": "Aluminio",
+   "procedencia": "Brasil",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/keko-my-trip.jpg"
+   ]
+  },
+  {
+   "id": "k2-my-way",
+   "categoria": "Pisaderas",
+   "marca": "Keko",
+   "seccion": "Pisaderas Performance",
+   "nombre": "K2 My Way",
+   "descripcion": "Diseño con encaje perfecto",
+   "material": "Aluminio",
+   "procedencia": "Brasil",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/k2-my-way.jpg"
+   ]
+  },
+  {
+   "id": "keko-my-road",
+   "categoria": "Pisaderas",
+   "marca": "Keko",
+   "seccion": "Pisaderas Plus",
+   "nombre": "Keko My Road",
+   "descripcion": "Más área de apoyo",
+   "material": "Aluminio",
+   "procedencia": "Brasil",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/keko-my-road.jpg"
+   ]
+  },
+  {
+   "id": "integral-k1",
+   "categoria": "Pisaderas",
+   "marca": "Keko",
+   "seccion": "Pisaderas Plus",
+   "nombre": "Integral K1",
+   "descripcion": "Más liviano",
+   "material": "Aluminio",
+   "procedencia": "Brasil",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/integral-k1.jpg"
+   ]
+  },
+  {
+   "id": "shark-heavy-duty",
+   "categoria": "Pisaderas",
+   "marca": "IS Performance",
+   "seccion": "Pisaderas Plus",
+   "nombre": "Shark Heavy Duty",
+   "descripcion": "Modelo texturado",
+   "material": "Acero",
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/shark-heavy-duty.jpg"
+   ]
+  },
+  {
+   "id": "heavy-duty-trd",
+   "categoria": "Pisaderas",
+   "marca": "IS Performance",
+   "seccion": "Pisaderas Essentials",
+   "nombre": "Heavy Duty TRD",
+   "descripcion": "Diseño reforzado",
+   "material": "Acero",
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/heavy-duty-trd.jpg"
+   ]
+  },
+  {
+   "id": "pisaderas-de-aluminio",
+   "categoria": "Pisaderas",
+   "marca": "IS Performance",
+   "seccion": "Pisaderas Essentials",
+   "nombre": "Pisaderas de aluminio",
+   "descripcion": "+ de 10 modelos",
+   "material": "Aluminio",
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/pisaderas-de-aluminio.jpg"
+   ]
+  },
+  {
+   "id": "infinity",
+   "categoria": "Pisaderas",
+   "marca": "IS Performance",
+   "seccion": "Pisaderas Essentials",
+   "nombre": "Infinity",
+   "descripcion": "3 modelos",
+   "material": "Aluminio",
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/infinity.jpg"
+   ]
+  },
+  {
+   "id": "pisaderas-tubulares",
+   "categoria": "Pisaderas",
+   "marca": "IS Performance",
+   "seccion": "Pisaderas Essentials",
+   "nombre": "Pisaderas tubulares",
+   "descripcion": "Más estética",
+   "material": "Acero",
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/pisaderas-tubulares.jpg"
+   ]
+  },
+  {
+   "id": "barra-keko-k1",
+   "categoria": "Barras y racks",
+   "marca": "Keko",
+   "seccion": "Barras Performance",
+   "nombre": "Barra Keko K1",
+   "descripcion": "Diseño único para cada vehículo",
+   "material": "Aluminio",
+   "procedencia": "Brasil",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/barra-keko-k1.jpg"
+   ]
+  },
+  {
+   "id": "barra-keko-k3",
+   "categoria": "Barras y racks",
+   "marca": "Keko",
+   "seccion": "Barras Performance",
+   "nombre": "Barra Keko K3",
+   "descripcion": "Diseño más elegante",
+   "material": "Aluminio",
+   "procedencia": "Brasil",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/barra-keko-k3.jpg"
+   ]
+  },
+  {
+   "id": "barras-especiales",
+   "categoria": "Barras y racks",
+   "marca": "Keko",
+   "seccion": "Barras Performance",
+   "nombre": "Barras especiales",
+   "descripcion": null,
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/barras-especiales.jpg"
+   ]
+  },
+  {
+   "id": "barra-basica",
+   "categoria": "Barras y racks",
+   "marca": "IS Performance",
+   "seccion": "Barras Plus",
+   "nombre": "Barra básica",
+   "descripcion": "Sin tapas laterales interior",
+   "material": "Acero inoxidable",
+   "procedencia": "China",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/barra-basica.jpg"
+   ]
+  },
+  {
+   "id": "barra-premium",
+   "categoria": "Barras y racks",
+   "marca": "IS Performance",
+   "seccion": "Barras Plus",
+   "nombre": "Barra premium",
+   "descripcion": "Con tapas laterales al interior",
+   "material": "Acero inoxidable",
+   "procedencia": "China",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/barra-premium.jpg"
+   ]
+  },
+  {
+   "id": "barras-negras",
+   "categoria": "Barras y racks",
+   "marca": "IS Performance",
+   "seccion": "Barras Plus",
+   "nombre": "Barras negras",
+   "descripcion": "+ 5 modelos diferentes",
+   "material": "Acero al carbono",
+   "procedencia": "China",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/barras-negras.jpg"
+   ]
+  },
+  {
+   "id": "enganche-americano",
+   "categoria": "Accesorios",
+   "marca": "IS Performance",
+   "seccion": "Enganches",
+   "nombre": "Enganche americano",
+   "descripcion": "Diseño reforzado",
+   "material": "Acero",
+   "procedencia": "China",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/enganche-americano.jpg"
+   ]
+  },
+  {
+   "id": "enganche-k1",
+   "categoria": "Accesorios",
+   "marca": "Keko",
+   "seccion": "Enganches",
+   "nombre": "Enganche K1",
+   "descripcion": "Calidad premium",
+   "material": "Acero",
+   "procedencia": "Brasil",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/enganche-k1.jpg"
+   ]
+  },
+  {
+   "id": "caja-multiuso",
+   "categoria": "Accesorios",
+   "marca": "Tonneau Mate",
+   "seccion": "Organización pick up",
+   "nombre": "Caja multiuso",
+   "descripcion": "Con llave, para ser usada con distintas lonas",
+   "material": "Aluminio reforzado",
+   "procedencia": "Estados Unidos",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/caja-multiuso.jpg"
+   ]
+  },
+  {
+   "id": "caja-deslizable",
+   "categoria": "Accesorios",
+   "marca": "Tote",
+   "seccion": "Organización pick up",
+   "nombre": "Caja deslizable",
+   "descripcion": "Con llave, para ser usada con distintas lonas",
+   "material": "Aluminio reforzado",
+   "procedencia": "Estados Unidos",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/caja-deslizable.jpg"
+   ]
+  },
+  {
+   "id": "du-ha-box",
+   "categoria": "Accesorios",
+   "marca": "Squad Box",
+   "seccion": "Organización pick up",
+   "nombre": "DU-HA Box",
+   "descripcion": null,
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/du-ha-box.jpg"
+   ]
+  },
+  {
+   "id": "swing-case",
+   "categoria": "Accesorios",
+   "marca": "Swing Case",
+   "seccion": "Organización pick up",
+   "nombre": "Swing Case",
+   "descripcion": null,
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/swing-case.jpg"
+   ]
+  },
+  {
+   "id": "parachoques-trasero",
+   "categoria": "Accesorios",
+   "marca": "IS Performance",
+   "seccion": "Parachoques",
+   "nombre": "Parachoques trasero",
+   "descripcion": "Sujeto a disponibilidad de modelos",
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/parachoques-trasero.jpg"
+   ]
+  },
+  {
+   "id": "eslingas",
+   "categoria": "Accesorios",
+   "marca": "Rhino USA",
+   "seccion": "Overland",
+   "nombre": "Eslingas",
+   "descripcion": "Consulta por nuestros packs",
+   "material": "Alta resistencia",
+   "procedencia": "Estados Unidos",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/eslingas.jpg"
+   ]
+  },
+  {
+   "id": "kits-de-rescate",
+   "categoria": "Accesorios",
+   "marca": "Rhino USA",
+   "seccion": "Overland",
+   "nombre": "Kits de rescate",
+   "descripcion": "Consulta por el kit a tu medida",
+   "material": "Alta resistencia",
+   "procedencia": "Estados Unidos",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/kits-de-rescate.jpg"
+   ]
+  },
+  {
+   "id": "kit-de-recuperacion",
+   "categoria": "Accesorios",
+   "marca": "Rhino USA",
+   "seccion": "Overland",
+   "nombre": "Kit de recuperación",
+   "descripcion": "Consulta por nuestros packs",
+   "material": "Alta resistencia",
+   "procedencia": "Estados Unidos",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/kit-de-recuperacion.jpg"
+   ]
+  },
+  {
+   "id": "herramientas-overland",
+   "categoria": "Accesorios",
+   "marca": "Rhino USA",
+   "seccion": "Overland",
+   "nombre": "Herramientas overland",
+   "descripcion": "Consulta por el kit a tu medida",
+   "material": "Alta resistencia",
+   "procedencia": "Estados Unidos",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/herramientas-overland.jpg"
+   ]
+  },
+  {
+   "id": "extension-tapabarro",
+   "categoria": "Accesorios",
+   "marca": "IS Performance",
+   "seccion": "Extensiones",
+   "nombre": "Extensión tapabarro",
+   "descripcion": null,
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/extension-tapabarro.jpg"
+   ]
+  },
+  {
+   "id": "bumper-delantero",
+   "categoria": "Accesorios",
+   "marca": "IS Performance",
+   "seccion": "Máscaras - tomas de aire",
+   "nombre": "Bumper delantero",
+   "descripcion": null,
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/bumper-delantero.jpg"
+   ]
+  },
+  {
+   "id": "mascara-delantera",
+   "categoria": "Accesorios",
+   "marca": "IS Performance",
+   "seccion": "Máscaras - tomas de aire",
+   "nombre": "Máscara delantera",
+   "descripcion": null,
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/mascara-delantera.jpg"
+   ]
+  },
+  {
+   "id": "toma-de-aire-capot",
+   "categoria": "Accesorios",
+   "marca": "IS Performance",
+   "seccion": "Máscaras - tomas de aire",
+   "nombre": "Toma de aire capot",
+   "descripcion": null,
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/toma-de-aire-capot.jpg"
+   ]
+  },
+  {
+   "id": "amortiguador-portalon",
+   "categoria": "Accesorios",
+   "marca": "IS Performance",
+   "seccion": "Funcional pick up",
+   "nombre": "Amortiguador portalón",
+   "descripcion": "Más resistencia y durabilidad",
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/amortiguador-portalon.jpg"
+   ]
+  },
+  {
+   "id": "cierre-centralizado",
+   "categoria": "Accesorios",
+   "marca": "IS Performance",
+   "seccion": "Funcional pick up",
+   "nombre": "Cierre centralizado",
+   "descripcion": null,
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/cierre-centralizado.jpg"
+   ]
+  },
+  {
+   "id": "cadena-de-nieve",
+   "categoria": "Accesorios",
+   "marca": "IS Performance",
+   "seccion": "Funcional pick up",
+   "nombre": "Cadena de nieve",
+   "descripcion": "Con rompe hielo",
+   "material": "Acero",
+   "procedencia": "China",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/cadena-de-nieve.jpg"
+   ]
+  },
+  {
+   "id": "bota-agua",
+   "categoria": "Accesorios",
+   "marca": "IS Performance",
+   "seccion": "Complementos",
+   "nombre": "Bota agua",
+   "descripcion": "Más resistencia y durabilidad",
+   "material": null,
+   "procedencia": "China",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/bota-agua.jpg"
+   ]
+  },
+  {
+   "id": "guardabarro",
+   "categoria": "Accesorios",
+   "marca": "IS Performance",
+   "seccion": "Complementos",
+   "nombre": "Guardabarro",
+   "descripcion": null,
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/guardabarro.jpg"
+   ]
+  },
+  {
+   "id": "deflectores",
+   "categoria": "Accesorios",
+   "marca": "IS Performance",
+   "seccion": "Complementos",
+   "nombre": "Deflectores",
+   "descripcion": null,
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/deflectores.jpg"
+   ]
+  },
+  {
+   "id": "pisos-calce-perfecto-bultech",
+   "categoria": "Accesorios",
+   "marca": "Bultech",
+   "seccion": "Interior",
+   "nombre": "Pisos calce perfecto Bultech",
+   "descripcion": "Diseño reforzado",
+   "material": "TPE Premium",
+   "procedencia": "China",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/pisos-calce-perfecto-bultech.jpg"
+   ]
+  },
+  {
+   "id": "pisos-calce-perfecto-weathertech",
+   "categoria": "Accesorios",
+   "marca": "WeatherTech",
+   "seccion": "Interior",
+   "nombre": "Pisos calce perfecto WeatherTech",
+   "descripcion": "Diseño reforzado",
+   "material": "TPE Premium",
+   "procedencia": "Estados Unidos",
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/pisos-calce-perfecto-weathertech.jpg"
+   ]
+  },
+  {
+   "id": "barra-transversal-universal",
+   "categoria": "Accesorios",
+   "marca": "IS Performance",
+   "seccion": "Barras",
+   "nombre": "Barra transversal universal",
+   "descripcion": null,
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/barra-transversal-universal.jpg"
+   ]
+  },
+  {
+   "id": "barra-transversal-original",
+   "categoria": "Accesorios",
+   "marca": "IS Performance",
+   "seccion": "Barras",
+   "nombre": "Barra transversal original",
+   "descripcion": null,
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/barra-transversal-original.jpg"
+   ]
+  },
+  {
+   "id": "parrillas",
+   "categoria": "Accesorios",
+   "marca": "IS Performance",
+   "seccion": "Carga",
+   "nombre": "Parrillas",
+   "descripcion": null,
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/parrillas.jpg"
+   ]
+  },
+  {
+   "id": "porta-kayak-bicicletas",
+   "categoria": "Accesorios",
+   "marca": "IS Performance",
+   "seccion": "Carga",
+   "nombre": "Porta kayak - bicicletas",
+   "descripcion": null,
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/porta-kayak-bicicletas.jpg"
+   ]
+  },
+  {
+   "id": "llantas-negras",
+   "categoria": "Accesorios",
+   "marca": "IS Performance",
+   "seccion": "Llantas",
+   "nombre": "Llantas negras",
+   "descripcion": null,
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/llantas-negras.jpg"
+   ]
+  },
+  {
+   "id": "llantas-coyote",
+   "categoria": "Accesorios",
+   "marca": "Rhino USA",
+   "seccion": "Llantas",
+   "nombre": "Llantas Coyote",
+   "descripcion": null,
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/llantas-coyote.jpg"
+   ]
+  },
+  {
+   "id": "neumaticos-at-mt-ht",
+   "categoria": "Accesorios",
+   "marca": "IS Performance",
+   "seccion": "Neumáticos",
+   "nombre": "Neumáticos AT/MT/HT",
+   "descripcion": "AT / MT / HT",
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": []
+  },
+  {
+   "id": "suspension",
+   "categoria": "Accesorios",
+   "marca": "Peterson",
+   "seccion": "Suspensión",
+   "nombre": "Suspensión",
+   "descripcion": null,
+   "material": null,
+   "procedencia": null,
+   "garantia": null,
+   "ficha": [],
+   "vehiculos": [],
+   "imagenes": [
+    "assets/catalogo/suspension.jpg"
+   ]
+  }
+ ]
+}

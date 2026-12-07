@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Productos — ISperformance</title>
-  <meta name="description" content="Catálogo completo de tapas, pisaderas y barras antivuelco para 4x4." />
+  <meta name="description" content="Tapas, pisaderas, barras y accesorios para camionetas y 4x4 en Puerto Montt." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=51" />
-  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=51" />
+  <link rel="stylesheet" href="css/style.css?v=52" />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=52" />
   <style>
     /* ── Layout página de catálogo ── */
     .catalogo-page {
@@ -407,6 +407,10 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               Barras Antivuelco
             </a>
+            <a href="productos.html?categoria=accesorios" class="nav-dropdown-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+              Accesorios
+            </a>
           </div>
         </li>
         <li><a href="detailing.html" class="nav-link">Detailing</a></li>
@@ -485,6 +489,11 @@
               Barras Antivuelco
               <span class="cat-count" id="count-barras">—</span>
             </button>
+            <button class="cat-filter-btn" data-cat="Accesorios">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+              Accesorios
+              <span class="cat-count" id="count-accesorios">—</span>
+            </button>
           </div>
         </div>
 
@@ -546,9 +555,9 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=51"></script>
-  <script src="js/carrito.js?v=51"></script>
-  <script src="js/productos.js?v=51"></script>
+  <script src="js/main.js?v=52"></script>
+  <script src="js/carrito.js?v=52"></script>
+  <script src="js/productos.js?v=52"></script>
   <script>
   document.addEventListener('DOMContentLoaded', async function () {
 
@@ -563,7 +572,8 @@
     const CAT_URL_MAP = {
       'tapas': 'Tapas',
       'pisaderas': 'Pisaderas',
-      'barras': 'Barras'
+      'barras': 'Barras',
+      'accesorios': 'Accesorios'
     };
 
     if (catParam && CAT_URL_MAP[catParam]) {
@@ -579,6 +589,7 @@
       document.getElementById('count-tapas').textContent = lista.filter(p => p.categoria === 'Tapas').length;
       document.getElementById('count-pisaderas').textContent = lista.filter(p => p.categoria === 'Pisaderas').length;
       document.getElementById('count-barras').textContent = lista.filter(p => p.categoria === 'Barras').length;
+      document.getElementById('count-accesorios').textContent = lista.filter(p => p.categoria === 'Accesorios').length;
     }
 
     actualizarContadores(todosLosProductos);
@@ -693,7 +704,8 @@
         '': 'Catálogo de productos',
         'Tapas': 'Tapas de Cajón',
         'Pisaderas': 'Pisaderas & Estribos',
-        'Barras': 'Barras Antivuelco'
+        'Barras': 'Barras Antivuelco',
+        'Accesorios': 'Accesorios'
       };
       document.getElementById('cat-page-title').textContent = titles[catActiva] || 'Catálogo';
     }
@@ -745,9 +757,9 @@
             <span class="equipo-card-cat">${p.categoria}</span>
             <h3 class="equipo-card-title">${p.nombre}</h3>
             <p class="equipo-card-desc">${p.descripcion}</p>
-            ${compatTags ? `<div class="equipo-card-compat">${compatTags}</div>` : ''}
+            ${(marcaFiltro || modeloFiltro || añoFiltro) ? `<div class="equipo-calce ${calza(p, marcaFiltro, modeloFiltro, añoFiltro)}">${calza(p, marcaFiltro, modeloFiltro, añoFiltro) === 'si' ? 'Para tu camioneta' : 'Consulta si calza en la tuya'}</div>` : compatTags ? `<div class="equipo-card-compat">${compatTags}</div>` : ''}
             <div class="equipo-card-footer">
-              <span class="equipo-card-precio">${p.precio ? '$' + Math.round(p.precio).toLocaleString('es-CL') : 'Consultar precio'}</span>
+              <span class="equipo-card-precio">${p.precio ? '$' + Math.round(p.precio).toLocaleString('es-CL') : 'Precio a cotizar'}</span>
               <a class="btn btn-wa" href="${waLink}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
                 <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.108.55 4.086 1.512 5.802L0 24l6.389-1.674A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.371l-.36-.213-3.724.976.994-3.622-.234-.373A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
                 Consultar
@@ -768,14 +780,8 @@
 
       // Filtro vehículo
       if (marcaFiltro || modeloFiltro || añoFiltro) {
-        lista = lista.filter(p =>
-          p.vehiculos.some(v => {
-            if (marcaFiltro && v.marca !== marcaFiltro) return false;
-            if (modeloFiltro && v.modelo !== modeloFiltro) return false;
-            if (añoFiltro && !v.años.includes(parseInt(añoFiltro))) return false;
-            return true;
-          })
-        );
+        lista = lista.filter(p => calza(p, marcaFiltro, modeloFiltro, añoFiltro) !== 'no')
+          .sort((a, b) => (calza(a, marcaFiltro, modeloFiltro, añoFiltro) === 'si' ? 0 : 1) - (calza(b, marcaFiltro, modeloFiltro, añoFiltro) === 'si' ? 0 : 1));
       }
 
       // Filtro texto
@@ -784,13 +790,17 @@
         lista = lista.filter(p =>
           p.nombre.toLowerCase().includes(q) ||
           (p.descripcion && p.descripcion.toLowerCase().includes(q)) ||
-          (p.categoria && p.categoria.toLowerCase().includes(q))
+          (p.categoria + ' ' + p.seccion + ' ' + p.vendor).toLowerCase().includes(q)
         );
       }
 
       const grid = document.getElementById('catalogo-grid');
       const countEl = document.getElementById('catalogo-count');
       countEl.innerHTML = `<strong>${lista.length}</strong> producto${lista.length !== 1 ? 's' : ''}`;
+      if (marcaFiltro || modeloFiltro || añoFiltro) {
+        const n = lista.filter(p => calza(p, marcaFiltro, modeloFiltro, añoFiltro) === 'si').length;
+        countEl.innerHTML = `<strong>${n}</strong> para tu camioneta · ${lista.length - n} por consultar`;
+      }
       actualizarContadores(todosLosProductos);
 
       if (!lista.length) {
@@ -808,9 +818,9 @@
       grid.querySelectorAll('.equipo-card').forEach(card => {
         card.addEventListener('click', e => {
           if (e.target.closest('.btn-wa')) return;
-          const id = parseInt(card.dataset.id);
+          const id = card.dataset.id;
           const p = todosLosProductos.find(x => x.id === id);
-          if (p) window.location.href = 'producto.html?id=' + p.id;
+          if (p) window.location.href = 'producto.html?id=' + encodeURIComponent(p.id);
         });
       });
     }
