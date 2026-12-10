@@ -58,11 +58,16 @@ function precioHtml(p) {
 }
 const formatoCLP = (n) => '$' + Math.round(n).toLocaleString('es-CL');
 
+// Una sola escritura por marca (la planilla antigua y la lista del proveedor las escriben distinto)
+const MARCAS = { greatwall: 'Great Wall', 'mercedes-benz': 'Mercedes-Benz', 'mercedes benz': 'Mercedes-Benz', mercedes: 'Mercedes-Benz', ssangyong: 'SsangYong', ram: 'RAM', jmc: 'JMC', jac: 'JAC', mg: 'MG', byd: 'BYD', bmw: 'BMW' };
+const marcaUnica = (t) => { const x = String(t || '').trim(); return MARCAS[x.toLowerCase()] || MARCAS[x.toLowerCase().replace(/\s+/g, '')] || x; };
+
 function juntarVehiculos(lista) {
   const m = new Map();
-  for (const v of lista) {
-    if (!v.marca) continue;
-    const k = v.marca + '|' + v.modelo;
+  for (const v0 of lista) {
+    if (!v0.marca) continue;
+    const v = { ...v0, marca: marcaUnica(v0.marca), modelo: String(v0.modelo || '').trim() };
+    const k = v.marca.toLowerCase() + '|' + v.modelo.toLowerCase();
     if (!m.has(k)) m.set(k, { marca: v.marca, modelo: v.modelo, años: [] });
     const x = m.get(k);
     for (const a of v.años) if (!x.años.includes(a)) x.años.push(a);
