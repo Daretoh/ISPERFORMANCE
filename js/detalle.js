@@ -8,12 +8,12 @@ document.addEventListener('DOMContentLoaded', async function () {
 
   const productos = await cargarProductos();
   window._todosProductos = productos;
-  const producto = productos.find(p => p.id === id);
+  const producto = productos.find(p => p.id === id || p.uuid === id);
   if (!producto) { container.innerHTML = '<div class="detalle-error">Producto no encontrado.</div>'; return; }
 
   document.title = producto.nombre + ' — ISperformance';
 
-  const specs    = [['Material', producto.material], ['Procedencia', producto.procedencia], ['Garantía', producto.garantia], ...producto.ficha.map(f => Array.isArray(f) ? f : [f.etiqueta, f.valor]).map(([a, b]) => [esc(a), esc(b)])].filter(([, v]) => v);
+  const specs    = [['Material', producto.material], ['Procedencia', producto.procedencia], ['Garantía', producto.garantia], ...producto.ficha.map(f => Array.isArray(f) ? f : [f.etiqueta ?? f.e, f.valor ?? f.v]).map(([a, b]) => [esc(a), esc(b)])].filter(([, v]) => v);
   const waLink   = 'https://wa.me/56985615636?text=' + encodeURIComponent('Hola, quiero cotizar: ' + producto.nombre + '. Mi camioneta es: ');
   const imgs     = producto.imagenes?.length ? producto.imagenes : [producto.imagen];
   const vehiculos = (producto.vehiculos || []).filter(v => v.marca);
@@ -28,6 +28,10 @@ document.addEventListener('DOMContentLoaded', async function () {
                src="${imgs[0]}"
                alt="${producto.nombre}"
                onerror="this.src='https://placehold.co/600x420/1A1A1A/FF6B00?text=${encodeURIComponent(producto.nombre)}'" />
+          ${imgs.length > 1 ? `
+          <button class="detalle-flecha detalle-flecha-ant" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="detalle-flecha detalle-flecha-sig" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+          <span class="detalle-contador"><span id="detalle-foto-n">1</span> / ${imgs.length}</span>` : ''}
         </div>
         ${imgs.length > 1 ? `
         <div class="detalle-thumbs">
@@ -70,7 +74,8 @@ document.addEventListener('DOMContentLoaded', async function () {
 
         <div class="detalle-footer">
           <div class="detalle-precio-bloque">
-            <span class="detalle-precio">${producto.precio ? formatCLP(producto.precio) : 'Precio a cotizar'}</span>
+            <span class="detalle-precio">${precioHtml(producto)}</span>
+            ${producto.precio ? `<p class="detalle-precio-nota">Precio neto referencial${producto.precioVaria ? ', cambia según la camioneta' : ''}. Siempre cotiza antes de comprar: confirmamos precio, disponibilidad e instalación para tu camioneta.</p>` : ''}
             ${producto.stock === null ? '' :
               producto.stock > 0
                 ? `<span class="stock-badge stock-in">En stock (${producto.stock})</span>`
@@ -88,13 +93,30 @@ document.addEventListener('DOMContentLoaded', async function () {
       </div>
     </div>`;
 
-  document.querySelectorAll('.detalle-thumb').forEach(el => {
-    el.addEventListener('click', function () {
-      document.getElementById('detalle-img-principal').src = this.dataset.img;
-      document.querySelector('.detalle-thumb.active')?.classList.remove('active');
-      this.classList.add('active');
+  // Carrusel: miniaturas, flechas, teclado y deslizar en el teléfono
+  let actual = 0;
+  const thumbs = [...document.querySelectorAll('.detalle-thumb')];
+  function mostrar(i) {
+    actual = (i + imgs.length) % imgs.length;
+    document.getElementById('detalle-img-principal').src = imgs[actual];
+    thumbs.forEach((t, k) => t.classList.toggle('active', k === actual));
+    thumbs[actual]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    const n = document.getElementById('detalle-foto-n'); if (n) n.textContent = actual + 1;
+  }
+  thumbs.forEach((el, k) => el.addEventListener('click', () => mostrar(k)));
+  if (imgs.length > 1) {
+    document.querySelector('.detalle-flecha-ant').addEventListener('click', () => mostrar(actual - 1));
+    document.querySelector('.detalle-flecha-sig').addEventListener('click', () => mostrar(actual + 1));
+    document.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') mostrar(actual - 1); if (e.key === 'ArrowRight') mostrar(actual + 1); });
+    const marco = document.querySelector('.detalle-img-main');
+    let x0 = null;
+    marco.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    marco.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) mostrar(actual + (dx < 0 ? 1 : -1));
     });
-  });
+  }
 
   document.getElementById('btn-add-carrito')?.addEventListener('click', () => {
     Carrito.add(producto);

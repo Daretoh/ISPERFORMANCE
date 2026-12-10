@@ -1,6 +1,9 @@
-// Productos de la tienda: catalogo.json, una foto del Catálogo de ISgestión (marca/performance/web/tienda/traer-catalogo.mjs)
-// + compatibilidad.csv (qué camionetas le sirven a cada producto). Sin Shopify: se cotiza por WhatsApp.
-const CAT_MAP = { 'Tapas y lonas': 'Tapas', 'Pisaderas': 'Pisaderas', 'Barras y racks': 'Barras', 'Accesorios': 'Accesorios' };
+// Productos de la tienda: en vivo desde el Catálogo de ISgestión (Edge Function pública catalogo-web: lo activo y con
+// "Web" encendido, sus fotos, camionetas y precio neto de referencia) + compatibilidad.csv. Si ISgestión no responde,
+// usa catalogo.json (copia antigua). Sin Shopify: se cotiza por WhatsApp.
+const CATALOGO_WEB = 'https://qipfzftvojxfsecjqdzh.supabase.co/functions/v1/catalogo-web?t=c86e5ffd6b8e09e370fce92fe48d2a6f84fe4138bb42600c';
+const CAT_MAP = { 'Tapas y lonas': 'Tapas', 'Pisaderas': 'Pisaderas', 'Barras y racks': 'Barras', 'Accesorios': 'Accesorios',
+  'Pisos y protección interior': 'Accesorios', 'Baterías y energía': 'Accesorios' };
 const CATEGORIAS = ['Tapas', 'Pisaderas', 'Barras', 'Accesorios'];
 // Producto del catálogo → nombre en compatibilidad.csv (solo los que son el mismo producto)
 const COMPAT = {
@@ -44,25 +47,80 @@ function calza(p, marca, modelo, año) {
   return p.vehiculos.some(v => (!marca || v.marca === marca) && (!modelo || v.modelo === modelo) && (!año || v.años.includes(parseInt(año)))) ? 'si' : 'no';
 }
 
+// Identificador legible y estable para producto.html?id= (como los de la copia antigua: "retrax-one-xr")
+const slug = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const texto = (t) => esc(t).replace(/\n/g, '<br>');
+
+// Precio neto de referencia: "Desde" si cambia según la camioneta
+function precioHtml(p) {
+  if (!p.precio) return 'Precio a cotizar';
+  return `${p.precioVaria ? '<small>Desde</small> ' : ''}${formatoCLP(p.precio)} <small>+ IVA</small>`;
+}
+const formatoCLP = (n) => '$' + Math.round(n).toLocaleString('es-CL');
+
+function juntarVehiculos(lista) {
+  const m = new Map();
+  for (const v of lista) {
+    if (!v.marca) continue;
+    const k = v.marca + '|' + v.modelo;
+    if (!m.has(k)) m.set(k, { marca: v.marca, modelo: v.modelo, años: [] });
+    const x = m.get(k);
+    for (const a of v.años) if (!x.años.includes(a)) x.años.push(a);
+  }
+  return [...m.values()].map(v => ({ ...v, años: v.años.sort((a, b) => a - b) }));
+}
+
+async function desdeIsgestion() {
+  const r = await fetch(CATALOGO_WEB);
+  if (!r.ok) throw new Error('catalogo-web: ' + r.status);
+  const d = await r.json();
+  const cat = Object.fromEntries(d.categorias.map(c => [c.id, c.nombre]));
+  const marca = Object.fromEntries(d.marcas.map(m => [m.id, m.nombre]));
+  const usados = new Set();
+  return d.productos.map(p => {
+    let id = slug(p.nombre) || p.id;
+    if (usados.has(id)) id += '-' + p.id.slice(0, 4);
+    usados.add(id);
+    const precios = [p.precio, ...p.versiones.map(v => v.precio)].filter(x => x > 0);
+    return {
+      id, uuid: p.id, nombre: p.nombre, categoria: cat[p.categoria_id] || 'Accesorios', seccion: p.seccion || '',
+      marca: marca[p.marca_id] || '', descripcion: p.descripcion || '', material: p.material, procedencia: p.procedencia,
+      garantia: p.garantia, ficha: (p.ficha || []).map(f => ({ etiqueta: f.e, valor: f.v })),
+      imagenes: p.fotos, precio: precios.length ? Math.min(...precios) : 0,
+      precioVaria: new Set(precios).size > 1,
+      vehiculos: p.versiones.map(v => ({ marca: v.marca, modelo: v.modelo, desde: v.desde, hasta: v.hasta })),
+    };
+  });
+}
+
+async function desdeCopia() {
+  const r = await fetch('catalogo.json', { cache: 'no-cache' });
+  if (!r.ok) throw new Error('catalogo.json: ' + r.status);
+  return (await r.json()).productos.map(p => ({ ...p, precio: 0, precioVaria: false }));
+}
+
 async function cargarProductos() {
   try {
-    const [resP, resC] = await Promise.all([fetch('catalogo.json', { cache: 'no-cache' }), fetch('compatibilidad.csv').catch(() => null)]);
-    if (!resP.ok) throw new Error('catalogo.json: ' + resP.status);
-    const { productos } = await resP.json();
+    const resC = fetch('compatibilidad.csv').catch(() => null);
+    let productos;
+    try { productos = await desdeIsgestion(); }
+    catch (e) { console.warn('ISgestión no respondió, uso la copia:', e); productos = await desdeCopia(); }
+    const rc = await resC;
     const compat = {};
-    for (const r of resC?.ok ? parseCSV(await resC.text()) : []) {
+    for (const r of rc?.ok ? parseCSV(await rc.text()) : []) {
       if (r['Producto']) (compat[r['Producto']] ??= []).push(vehiculo(r['Marca Vehículo'], r['Modelo Vehículo'], r['Año Desde'], r['Año Hasta']));
     }
     return productos.map(p => ({
-      id: p.id, nombre: p.nombre, categoria: CAT_MAP[p.categoria] || p.categoria, seccion: p.seccion || '',
+      id: p.id, uuid: p.uuid, nombre: p.nombre, categoria: CAT_MAP[p.categoria] || 'Accesorios', seccion: p.seccion || '',
       vendor: p.marca === 'IS Performance' ? '' : (p.marca || ''),
       imagen: p.imagenes[0] || 'assets/images/ISperformanceLogo.svg',
       imagenes: p.imagenes,
-      descripcion: esc(p.descripcion || ''),
+      descripcion: texto(p.descripcion || ''),
       material: esc(p.material || ''), procedencia: esc(p.procedencia || ''), garantia: esc(p.garantia || ''), ficha: p.ficha || [],
-      precio: 0,        // precios por cotización (la web aún no los publica)
+      precio: p.precio || 0,   // neto, referencial: siempre se confirma al cotizar
+      precioVaria: p.precioVaria,
       stock: null,
-      vehiculos: [...(compat[COMPAT[p.id]] || []), ...p.vehiculos.map(v => vehiculo(v.marca, v.modelo, v.desde, v.hasta))],
+      vehiculos: juntarVehiculos([...(compat[COMPAT[p.id]] || []), ...p.vehiculos.map(v => vehiculo(v.marca, v.modelo, v.desde, v.hasta))]),
     }));
   } catch (e) {
     console.error('Error cargando productos:', e);

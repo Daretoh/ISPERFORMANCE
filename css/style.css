@@ -4671,3 +4671,27 @@ table.cmp { border-collapse: collapse; width: 100%; min-width: 640px; font-size:
 .catalogo-grid .equipo-card { display: flex; flex-direction: column; }
 .catalogo-grid .equipo-card-body { display: flex; flex-direction: column; flex: 1; }
 .catalogo-grid .equipo-card-footer { margin-top: auto; flex-wrap: wrap; gap: 8px; }
+
+/* ── Catálogo en vivo desde ISgestión (2026-12-09): precio neto referencial y carrusel de fotos ── */
+.equipo-card-precio small { font-size: .7rem; font-weight: 600; color: var(--gray-400, #9ca3af); }
+.equipo-card-precio .precio-ref { display: block; font-size: .68rem; font-weight: 500; color: var(--gray-400, #9ca3af); letter-spacing: .01em; }
+.detalle-precio small { font-size: .9rem; font-weight: 600; color: var(--gray-400, #9ca3af); }
+.detalle-precio-nota { margin: 6px 0 0; font-size: .82rem; line-height: 1.45; color: var(--gray-400, #9ca3af); max-width: 46ch; }
+.detalle-img-main { position: relative; }
+.detalle-flecha {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(10,10,10,.55); color: #fff; transition: var(--transition);
+}
+.detalle-flecha:hover { background: var(--orange-500); }
+.detalle-flecha-ant { left: 10px; }
+.detalle-flecha-sig { right: 10px; }
+.detalle-contador {
+  position: absolute; bottom: 10px; right: 12px; padding: 3px 10px; border-radius: 999px;
+  font-size: .75rem; font-weight: 600; background: rgba(10,10,10,.55); color: #fff;
+}
+.detalle-imagenes { min-width: 0; }
+.detalle-thumbs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; max-width: 100%; }
+.detalle-thumb { flex: 0 0 64px; }
+.detalle-thumb img { object-fit: contain; }

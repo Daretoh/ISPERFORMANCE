@@ -96,7 +96,7 @@ function abrirModalCarrito() {
             </div>`).join('')}
       </div>
       ${items.length > 0 ? `
-        ${total > 0 ? `<div class="cart-total">Total referencial: <strong>${formatCLP(total)}</strong></div>` : ''}
+        ${total > 0 ? `<div class="cart-total">Total referencial: <strong>${formatCLP(total)}</strong> + IVA<br><small>Te confirmamos el precio al cotizar.</small></div>` : ''}
         <div class="cart-modal-footer">
           <button class="btn btn-secondary" id="cart-seguir">← Seguir eligiendo</button>
           <div class="cart-footer-ctas">
@@ -181,7 +181,7 @@ function abrirModalCarrito() {
       `*Teléfono:* ${telefono}\n` +
       `*Vehículo:* ${vehiculo}\n\n` +
       `*Productos:*\n${prod}\n\n` +
-      (tot ? `*Total referencial:* ${formatCLP(tot)}` : '') +
+      (tot ? `*Total referencial:* ${formatCLP(tot)} + IVA` : '') +
       (nota ? `\n\n*Consulta:* ${nota}` : '')
     );
 
