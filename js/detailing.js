@@ -16,7 +16,7 @@
     interior: 'Tapiz, asientos, alfombras y cielo: limpio, sin manchas y sin olores.',
     especial: 'Vidrios con mejor visibilidad bajo la lluvia y vehículos listos para vender.',
   };
-  const guardado = (() => { try { return JSON.parse(sessionStorage.getItem('isp_detailing') || '{}'); } catch { return {}; } })();
+  const guardado = window.ISC.detailing.get();
   let talla = guardado.talla || 'L';
   const elegidos = new Set(guardado.elegidos || []);
   const precio = (s) => s.fijo ?? (s.p ? s.p[talla] : null);
@@ -74,7 +74,7 @@
 
   const contador = { v: 0 };
   function pintar(animarPrecios) {
-    sessionStorage.setItem('isp_detailing', JSON.stringify({ talla, elegidos: [...elegidos] }));
+    window.ISC.detailing.set({ talla, elegidos: [...elegidos] });
     $$('.d-talla').forEach((b) => { const a = b.dataset.t === talla; b.classList.toggle('activa', a); b.setAttribute('aria-checked', a); });
     $$('.d-serv').forEach((a) => {
       const s = D.servicios.find((x) => x.id === a.dataset.s), p = precio(s), el = $('[data-precio]', a);

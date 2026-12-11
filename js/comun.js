@@ -376,5 +376,11 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 
-  window.ISC = { $, $$, finoPuntero, sinMovimiento, WA, AGENDA, pesos, esc, slug, sinTilde, wa, FLECHA, MAS, LISTO, techo, catalogo, ordenar, vehiculo, calce, selectores, tarjeta, precioHtml, animarNumero, arrastre, lista, aviso, abrirLista };
+  // Talla y servicios de detailing elegidos (cotizador del inicio, Detailing y Reservar hora)
+  const detailing = {
+    get() { try { return JSON.parse(localStorage.getItem('isp_detailing') || '{}'); } catch { return {}; } },
+    set(v) { localStorage.setItem('isp_detailing', JSON.stringify(v || {})); },
+  };
+
+  window.ISC = { $, $$, finoPuntero, sinMovimiento, WA, AGENDA, pesos, esc, slug, sinTilde, wa, FLECHA, MAS, LISTO, techo, catalogo, ordenar, vehiculo, calce, selectores, tarjeta, precioHtml, animarNumero, arrastre, lista, aviso, abrirLista, detailing };
 })();

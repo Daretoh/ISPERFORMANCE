@@ -83,8 +83,10 @@
   /* ============ Cotizador ============ */
   const D = window.ISP;
   const silueta = D.silueta;
-  const elegidos = new Set();
-  let talla = 'L', catAct = 'limpieza';
+  const guardado = window.ISC.detailing.get();
+  const elegidos = new Set(guardado.elegidos || []);
+  let talla = guardado.talla || 'L', catAct = 'limpieza';
+  const guardar = () => window.ISC.detailing.set({ talla, elegidos: [...elegidos] });
   const precio = (s) => s.fijo ?? (s.p ? s.p[talla] : null);
   const desde = (t) => Math.min(...D.servicios.filter((s) => s.p).map((s) => s.p[t]));
 
@@ -113,6 +115,7 @@
   }
   const contadorTotal = { v: 0 };
   function pintarResumen() {
+    guardar();
     const t = D.tallas.find((x) => x.id === talla);
     $('#resVeh').innerHTML = `${silueta(t.ico)}<div><b>${t.nombre} · ${t.id}</b><span>${t.ej}</span></div>`;
     const sel = D.servicios.filter((s) => elegidos.has(s.id));
