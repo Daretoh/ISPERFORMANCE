@@ -6,7 +6,7 @@
   const finoPuntero = matchMedia('(pointer: fine)').matches;
   const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const WA = '56985615636';
-  const AGENDA = 'https://espacio.haulmer.com/03dc5954-30d4-48da-a122-aa4ece4c8d8f/IS%20Performance/appointment/e20be485-6c06-4f50-a116-983900cd14b4';
+  const AGENDA = 'https://innovaservi.cl/isgestion/agenda/?t=26d16ce996fa86cb3906b4c52876706215706f1aee4caa46';
   const pesos = (n) => '$' + Math.round(n).toLocaleString('es-CL');
   const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const slug = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
