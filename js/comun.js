@@ -1,0 +1,380 @@
+/* IS Performance · lo común a todas las páginas (barra, menú, techo, catálogo, lista de cotización) */
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const finoPuntero = matchMedia('(pointer: fine)').matches;
+  const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const WA = '56985615636';
+  const AGENDA = 'https://espacio.haulmer.com/03dc5954-30d4-48da-a122-aa4ece4c8d8f/IS%20Performance/appointment/e20be485-6c06-4f50-a116-983900cd14b4';
+  const pesos = (n) => '$' + Math.round(n).toLocaleString('es-CL');
+  const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const slug = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const sinTilde = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const wa = (texto) => `https://wa.me/${WA}?text=${encodeURIComponent(texto)}`;
+  const FLECHA = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const MAS = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
+  const LISTO = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  /* ============ Techo hexagonal en 3D ============ */
+  function techo(canvas, op = {}) {
+    if (!canvas) return { empujar() {} };
+    const ctx = canvas.getContext('2d');
+    const R = 1, FILA = Math.sqrt(3) * R, COL = 1.5 * R;
+    const ALTO = op.alto ?? 2.1, HORIZ = op.horizonte ?? .5, LEJOS = 19;
+    let w = 0, h = 0, f = 1, hy = 0, camZ = 0, camX = 0, camXObj = 0;
+    let px = -9999, py = -9999, pxS = -9999, pyS = -9999, visible = true, extraZ = 0;
+    const t0 = performance.now(); let ultimo = t0;
+    const estado = new Map();
+    const encendido = sinMovimiento ? 0 : (op.encender ?? 1600);
+    function medir() {
+      const r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+      w = r.width; h = r.height; canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      f = Math.max(w, h * 1.3) * .62; hy = h * HORIZ;
+    }
+    function hex(i, j) {
+      const k = i + ',' + j;
+      let e = estado.get(k);
+      if (!e) {
+        const ahora = performance.now() - t0;
+        e = { on: ahora > encendido + 400 ? -1 : j * 95 + Math.abs(i) * 25 + Math.random() * 380, b: 0, parp: Math.random() < .08 };
+        estado.set(k, e);
+      }
+      return e;
+    }
+    const proy = (X, Z) => { const zc = Z - camZ; return [w / 2 + f * (X - camX) / zc, hy - f * ALTO / zc]; };
+    function dibujar(ahora) {
+      const dt = Math.min(64, ahora - ultimo) / 1000; ultimo = ahora;
+      const t = ahora - t0;
+      if (!sinMovimiento) camZ += dt * (op.velocidad ?? .22) + extraZ;
+      extraZ *= .9; camX += (camXObj - camX) * .04;
+      pxS += (px - pxS) * .18; pyS += (py - pyS) * .18;
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+      const j0 = Math.floor(camZ / FILA) - 1, j1 = j0 + Math.ceil(LEJOS / FILA) + 2;
+      const i1 = Math.ceil(((w / f) * LEJOS * .55 + 2) / COL), i0 = -i1;
+      for (let j = j1; j >= j0; j--) {
+        for (let i = i0; i <= i1; i++) {
+          const X = i * COL, Z = j * FILA + (i & 1 ? FILA / 2 : 0), zc = Z - camZ;
+          if (zc < 1.35 || zc > LEJOS) continue;
+          const e = hex(i, j);
+          let base;
+          if (e.on < 0 || t > e.on + 260) base = 1; else if (t < e.on) base = 0; else base = Math.random() < .5 ? 1 : .15;
+          if (e.parp && Math.random() < .004) base = .3;
+          const [cx, cy] = proy(X, Z);
+          const luz = Math.max(0, 1 - Math.hypot(cx - pxS, cy - pyS) / (op.radio ?? 280));
+          e.b += (base * ((op.base ?? .4) + luz * .8) - e.b) * .16;
+          const lejos = Math.min(1, Math.max(0, (LEJOS - zc) / (LEJOS * .75)));
+          const a = e.b * lejos * lejos * Math.min(1, (zc - 1.35) / 1.4) * (op.intensidad ?? 1);
+          if (a < .01) continue;
+          const lw = Math.max(.45, (op.grosor ?? 4.2) / zc);
+          ctx.beginPath();
+          for (let k = 0; k < 6; k++) {
+            const a1 = Math.PI / 3 * k, a2 = Math.PI / 3 * (k + 1), g = .07;
+            const xa = X + Math.cos(a1) * R, za = Z + Math.sin(a1) * R, xb = X + Math.cos(a2) * R, zb = Z + Math.sin(a2) * R;
+            const p1 = proy(xa + (xb - xa) * g, za + (zb - za) * g), p2 = proy(xb - (xb - xa) * g, zb - (zb - za) * g);
+            ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]);
+          }
+          ctx.strokeStyle = `rgba(255,140,40,${a * .07 * (.4 + luz * 2)})`; ctx.lineWidth = lw * 7; ctx.stroke();
+          ctx.strokeStyle = `rgba(255,246,236,${a * .16})`; ctx.lineWidth = lw * 2.8; ctx.stroke();
+          ctx.strokeStyle = `rgba(255,252,248,${Math.min(1, a * .95)})`; ctx.lineWidth = lw; ctx.stroke();
+        }
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      if (visible) requestAnimationFrame(dibujar);
+    }
+    medir(); addEventListener('resize', medir);
+    const zona = canvas.parentElement;
+    if (finoPuntero) {
+      zona.addEventListener('pointermove', (e) => {
+        const r = canvas.getBoundingClientRect();
+        px = e.clientX - r.left; py = e.clientY - r.top; camXObj = ((e.clientX / innerWidth) - .5) * 1.1;
+      });
+      zona.addEventListener('pointerleave', () => { px = py = -9999; camXObj = 0; });
+    } else {
+      const vagar = () => { const s = (performance.now() - t0) / 1000; px = w * (.5 + .38 * Math.sin(s * .45)); py = h * (.22 + .1 * Math.cos(s * .7)); if (visible) requestAnimationFrame(vagar); };
+      requestAnimationFrame(vagar);
+    }
+    new IntersectionObserver(([en]) => {
+      const antes = visible; visible = en.isIntersecting;
+      if (visible && !antes) { ultimo = performance.now(); requestAnimationFrame(dibujar); }
+    }).observe(canvas);
+    requestAnimationFrame(dibujar);
+    return { empujar: (v) => { extraZ += v; } };
+  }
+
+  /* ============ Catálogo en vivo (ISgestión) ============ */
+  const CATALOGO = 'https://qipfzftvojxfsecjqdzh.supabase.co/functions/v1/catalogo-web?t=c86e5ffd6b8e09e370fce92fe48d2a6f84fe4138bb42600c';
+  const MARCAS = { greatwall: 'Great Wall', 'great wall': 'Great Wall', 'mercedes-benz': 'Mercedes-Benz', 'mercedes benz': 'Mercedes-Benz', mercedes: 'Mercedes-Benz', ssangyong: 'SsangYong', ram: 'RAM', jmc: 'JMC', jac: 'JAC', mg: 'MG', byd: 'BYD', bmw: 'BMW' };
+  const marcaUnica = (t) => { const x = String(t || '').trim(); return MARCAS[x.toLowerCase()] || x.charAt(0).toUpperCase() + x.slice(1); };
+  const ANO_HOY = new Date().getFullYear() + 1;
+  let promesa = null;
+  function catalogo() {
+    if (promesa) return promesa;
+    promesa = fetch(CATALOGO).then((r) => { if (!r.ok) throw new Error('catálogo ' + r.status); return r.json(); }).then((d) => {
+      const cat = Object.fromEntries(d.categorias.map((c) => [c.id, c.nombre]));
+      const marca = Object.fromEntries((d.marcas || []).map((m) => [m.id, m]));
+      const usados = new Set();
+      return d.productos.map((p) => {
+        let id = slug(p.nombre) || p.id;
+        if (usados.has(id)) id += '-' + p.id.slice(0, 4);
+        usados.add(id);
+        const precios = [p.precio, ...p.versiones.map((v) => v.precio)].filter((x) => x > 0);
+        return {
+          id, uuid: p.id, nombre: p.nombre, cat: cat[p.categoria_id] || 'Accesorios', sec: p.seccion || '',
+          marca: marca[p.marca_id]?.nombre || '', marcaLogo: marca[p.marca_id]?.logo || '',
+          desc: p.descripcion || '', ficha: p.ficha || [], garantia: p.garantia || '', material: p.material || '', procedencia: p.procedencia || '',
+          fotos: p.fotos || [], videos: p.videos || [], precio: precios.length ? Math.min(...precios) : 0, varia: new Set(precios).size > 1,
+          veh: p.versiones.filter((v) => v.marca).map((v) => ({ marca: marcaUnica(v.marca), modelo: String(v.modelo || '').trim(), desde: v.desde || 1990, hasta: v.hasta || ANO_HOY, cabina: v.cabina || '', precio: v.precio || 0 })),
+        };
+      });
+    });
+    promesa.catch(() => { promesa = null; });
+    return promesa;
+  }
+  const ordenar = (a) => [...new Set(a)].filter(Boolean).sort((x, y) => x.localeCompare(y, 'es'));
+
+  // Camioneta elegida: se recuerda entre páginas
+  const vehiculo = {
+    get() { try { return JSON.parse(localStorage.getItem('isp_vehiculo') || '{}'); } catch { return {}; } },
+    set(v) { localStorage.setItem('isp_vehiculo', JSON.stringify(v || {})); },
+    texto(v = vehiculo.get()) { return [v.marca, v.modelo, v.ano].filter(Boolean).join(' '); },
+  };
+  // 'si' le queda; 'consultar' sin camionetas cargadas (universal); 'no' no le queda
+  function calce(p, v = vehiculo.get()) {
+    if (!v.marca) return 'si';
+    if (!p.veh.length) return 'consultar';
+    const a = +v.ano;
+    return p.veh.some((x) => x.marca === v.marca && (!v.modelo || x.modelo === v.modelo) && (!a || (a >= x.desde && a <= x.hasta))) ? 'si' : 'no';
+  }
+  // Selectores marca → modelo → año que comparten la camioneta recordada
+  function selectores({ marca, modelo, ano }, productos, alCambiar) {
+    const v = vehiculo.get();
+    const llenarMarcas = () => { marca.innerHTML = '<option value="">Todas</option>' + ordenar(productos.flatMap((p) => p.veh.map((x) => x.marca))).map((m) => `<option>${esc(m)}</option>`).join(''); };
+    const llenarModelos = () => {
+      const m = marca.value; modelo.disabled = !m;
+      modelo.innerHTML = m ? '<option value="">Todos</option>' + ordenar(productos.flatMap((p) => p.veh.filter((x) => x.marca === m).map((x) => x.modelo))).map((x) => `<option>${esc(x)}</option>`).join('') : '<option value="">Elige marca</option>';
+    };
+    const llenarAnos = () => {
+      const m = marca.value, mo = modelo.value; ano.disabled = !mo;
+      const anos = new Set();
+      if (mo) productos.forEach((p) => p.veh.filter((x) => x.marca === m && x.modelo === mo).forEach((x) => { for (let a = Math.max(x.desde, 2000); a <= Math.min(x.hasta, ANO_HOY); a++) anos.add(a); }));
+      ano.innerHTML = '<option value="">Cualquiera</option>' + [...anos].sort((a, b) => b - a).map((a) => `<option>${a}</option>`).join('');
+    };
+    const guardar = () => { vehiculo.set({ marca: marca.value, modelo: modelo.value, ano: ano.value }); alCambiar?.(); };
+    llenarMarcas();
+    if (v.marca && [...marca.options].some((o) => o.value === v.marca)) {
+      marca.value = v.marca; llenarModelos();
+      if (v.modelo && [...modelo.options].some((o) => o.value === v.modelo)) { modelo.value = v.modelo; llenarAnos(); if (v.ano) ano.value = v.ano; }
+    } else { llenarModelos(); llenarAnos(); }
+    marca.addEventListener('change', () => { llenarModelos(); llenarAnos(); guardar(); });
+    modelo.addEventListener('change', () => { llenarAnos(); guardar(); });
+    ano.addEventListener('change', guardar);
+    return { poner(v2) { vehiculo.set(v2); marca.value = v2.marca || ''; llenarModelos(); modelo.value = v2.modelo || ''; llenarAnos(); ano.value = v2.ano || ''; alCambiar?.(); } };
+  }
+
+  const precioHtml = (p) => p.precio ? `${p.varia ? 'Desde ' : ''}${pesos(p.precio)}<small>+ IVA</small>` : 'Cotizar';
+  function tarjeta(p, i = 0, conCalce = false) {
+    const c = conCalce ? calce(p) : '';
+    return `<a class="prod" href="producto.html?id=${encodeURIComponent(p.id)}" style="animation-delay:${Math.min(i, 8) * 45}ms">
+      <div class="prod-foto">${p.fotos[0] ? `<img src="${esc(p.fotos[0])}" alt="${esc(p.nombre)}" loading="lazy">` : '<div class="prod-sinfoto"></div>'}${p.fotos[1] ? `<img src="${esc(p.fotos[1])}" alt="" loading="lazy">` : ''}${p.sec ? `<span class="prod-sec">${esc(p.sec)}</span>` : ''}${c ? `<span class="prod-calce ${c}">${c === 'si' ? 'Le queda a tu camioneta' : 'Consulta si le queda'}</span>` : ''}</div>
+      <div class="prod-txt"><small>${esc(p.cat)}${p.marca ? ' · ' + esc(p.marca) : ''}</small><h4>${esc(p.nombre)}</h4>
+        <div class="prod-precio"><b>${precioHtml(p)}</b><button class="prod-mas${lista.tiene(p.id) ? ' en-lista' : ''}" type="button" data-agregar="${esc(p.id)}" aria-label="Agregar ${esc(p.nombre)} a la cotización">${lista.tiene(p.id) ? LISTO : MAS}</button></div></div>
+    </a>`;
+  }
+  function animarNumero(el, v) {
+    if (!el) return;
+    if (!window.gsap || sinMovimiento) { el.textContent = v; return; }
+    el._o = el._o || { v: +el.textContent || 0 };
+    gsap.to(el._o, { v, duration: .5, ease: 'power2.out', overwrite: true, onUpdate: () => { el.textContent = Math.round(el._o.v); } });
+  }
+  function arrastre(riel) {
+    if (!finoPuntero || !riel) return;
+    let ini = null;
+    riel.addEventListener('pointerdown', (e) => { if (e.button) return; ini = { x: e.clientX, s: riel.scrollLeft, mov: false }; });
+    addEventListener('pointermove', (e) => {
+      if (!ini) return;
+      const dx = e.clientX - ini.x;
+      if (Math.abs(dx) > 6) { ini.mov = true; riel.classList.add('arrastrando'); }
+      if (ini.mov) riel.scrollLeft = ini.s - dx;
+    });
+    addEventListener('pointerup', () => { if (ini?.mov) setTimeout(() => riel.classList.remove('arrastrando'), 0); ini = null; });
+  }
+
+  /* ============ Lista de cotización (misma clave que la tienda anterior) ============ */
+  const lista = {
+    get() { try { return JSON.parse(localStorage.getItem('isp_cotizacion') || '[]'); } catch { return []; } },
+    guardar(items) { localStorage.setItem('isp_cotizacion', JSON.stringify(items)); pintarLista(); },
+    tiene(id) { return lista.get().some((x) => x.id === id); },
+    agregar(p) {
+      const items = lista.get(), x = items.find((i) => i.id === p.id);
+      if (x) x.qty = (x.qty || 1) + 1; else items.push({ id: p.id, nombre: p.nombre, imagen: p.fotos?.[0] || p.imagen || '', precio: p.precio || 0, qty: 1 });
+      lista.guardar(items); aviso(`<b>${esc(p.nombre)}</b> quedó en tu cotización`, true);
+    },
+    cambiar(id, d) { const items = lista.get(), x = items.find((i) => i.id === id); if (!x) return; x.qty = Math.max(0, (x.qty || 1) + d); lista.guardar(items.filter((i) => i.qty > 0)); },
+    quitar(id) { lista.guardar(lista.get().filter((i) => i.id !== id)); },
+    cantidad() { return lista.get().reduce((n, i) => n + (i.qty || 1), 0); },
+  };
+  function pintarLista() {
+    const items = lista.get(), n = lista.cantidad();
+    $$('.lista-n').forEach((b) => { b.textContent = n; b.hidden = !n; });
+    const cuerpo = $('#listaItems');
+    if (!cuerpo) return;
+    $('#listaVeh').value = $('#listaVeh').value || vehiculo.texto();
+    if (!items.length) {
+      cuerpo.innerHTML = `<div class="lista-vacia"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><p>Tu cotización está vacía.</p><a class="bt bt-linea" href="productos.html">Ver la tienda</a></div>`;
+      $('#listaPie').hidden = true; return;
+    }
+    $('#listaPie').hidden = false;
+    cuerpo.innerHTML = items.map((i) => `<div class="lista-item">
+      <a href="producto.html?id=${encodeURIComponent(i.id)}" class="lista-foto">${i.imagen ? `<img src="${esc(i.imagen)}" alt="">` : ''}</a>
+      <div class="lista-txt"><a href="producto.html?id=${encodeURIComponent(i.id)}">${esc(i.nombre)}</a><span>${i.precio ? 'Desde ' + pesos(i.precio) + ' + IVA' : 'Precio a cotizar'}</span>
+        <div class="lista-cant"><button data-menos="${esc(i.id)}" aria-label="Uno menos">−</button><b>${i.qty || 1}</b><button data-mas="${esc(i.id)}" aria-label="Uno más">+</button><button class="lista-quitar" data-quitar="${esc(i.id)}">Quitar</button></div></div>
+    </div>`).join('');
+    const total = items.reduce((a, i) => a + (i.precio || 0) * (i.qty || 1), 0);
+    $('#listaTotal').textContent = total ? pesos(total) + ' + IVA' : 'A cotizar';
+  }
+  function abrirLista(abrir = true) {
+    document.body.classList.toggle('lista-abierta', abrir);
+    document.body.classList.toggle('bloqueado', abrir);
+    $('#lista')?.setAttribute('aria-hidden', !abrir);
+    if (abrir) {
+      pintarLista();
+      // las fotos del catálogo vienen con enlace firmado que vence: se refrescan al abrir
+      catalogo().then((ps) => {
+        let cambio = false;
+        const items = lista.get().map((i) => { const f = ps.find((p) => p.id === i.id)?.fotos[0]; if (f && f !== i.imagen) { cambio = true; return { ...i, imagen: f }; } return i; });
+        if (cambio) lista.guardar(items);
+      }).catch(() => {});
+    }
+  }
+  let avisoT;
+  function aviso(html, conBoton) {
+    let el = $('#avisoFlota');
+    if (!el) { el = document.createElement('div'); el.id = 'avisoFlota'; el.className = 'aviso-flota'; el.setAttribute('role', 'status'); document.body.append(el); }
+    el.innerHTML = `<span>${html}</span>${conBoton ? '<button type="button" data-abrir-lista>Ver</button>' : ''}`;
+    el.classList.add('visible'); clearTimeout(avisoT);
+    avisoT = setTimeout(() => el.classList.remove('visible'), 3200);
+  }
+
+  /* ============ Arranque común ============ */
+  function iniciar() {
+    $$('.ano-actual').forEach((e) => { e.textContent = new Date().getFullYear(); });
+    const barra = $('#barra'), cta = $('.movil-cta');
+    let yAnt = scrollY;
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      barra?.classList.toggle('solida', y > 40);
+      barra?.classList.toggle('oculta', y > 700 && y > yAnt + 2 && !document.body.classList.contains('menu-abierto'));
+      if (y < yAnt - 2) barra?.classList.remove('oculta');
+      cta?.classList.toggle('visible', y > innerHeight * .6 && (innerHeight + y) < document.body.scrollHeight - 300);
+      yAnt = y;
+    }, { passive: true });
+
+    const menuBt = $('#menuBt');
+    const menu = (abrir) => {
+      document.body.classList.toggle('menu-abierto', abrir);
+      document.body.classList.toggle('bloqueado', abrir);
+      menuBt?.setAttribute('aria-expanded', abrir);
+      $('#menu')?.setAttribute('aria-hidden', !abrir);
+    };
+    menuBt?.addEventListener('click', () => menu(!document.body.classList.contains('menu-abierto')));
+    $$('#menu a').forEach((a) => a.addEventListener('click', () => menu(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') { menu(false); abrirLista(false); } });
+
+    // enlace activo: página actual o sección visible
+    const pagina = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
+    $$('.barra-nav a, #menu a').forEach((a) => { if (a.dataset.pagina === pagina) a.classList.add('activo'); });
+    const anclas = $$('.barra-nav a[href^="#"]');
+    if (anclas.length) {
+      const obs = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) anclas.forEach((a) => a.classList.toggle('activo', a.getAttribute('href') === '#' + e.target.id));
+      }), { rootMargin: '-45% 0px -50% 0px' });
+      anclas.forEach((a) => { const s = $(a.getAttribute('href')); if (s) obs.observe(s); });
+    }
+
+    // revelado, videos y botones con imán
+    const obsRev = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visto'); obsRev.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    $$('[data-revelar]').forEach((el) => obsRev.observe(el));
+    const obsVid = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+    }), { threshold: .25 });
+    $$('video[data-auto]').forEach((v) => obsVid.observe(v));
+    $$('[data-video]').forEach((p) => {
+      const v = $('video', p);
+      if (!v) return;
+      if (finoPuntero) { p.addEventListener('pointerenter', () => v.play().catch(() => {})); p.addEventListener('pointerleave', () => v.pause()); }
+      else obsVid.observe(v);
+    });
+    if (finoPuntero && !sinMovimiento) $$('[data-iman]').forEach((b) => {
+      b.addEventListener('pointermove', (e) => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+    });
+
+    // progreso, franjas y cursor
+    const barraProg = $('#progreso'), franjas = $$('.franja-fila');
+    let velScroll = 0, ultY = scrollY, despl = 0;
+    (function cuadro() {
+      const y = scrollY, alto = document.documentElement.scrollHeight - innerHeight;
+      if (barraProg) barraProg.style.transform = `scaleX(${alto > 0 ? y / alto : 0})`;
+      velScroll += ((y - ultY) - velScroll) * .12; ultY = y;
+      if (!sinMovimiento && franjas.length) {
+        despl += .6 + Math.min(18, Math.abs(velScroll)) * .9;
+        franjas.forEach((f) => { const ancho = f.scrollWidth / 2, x = ((despl * +f.dataset.vel) % ancho + ancho) % ancho; f.style.transform = `translateX(${-x}px)`; });
+      }
+      requestAnimationFrame(cuadro);
+    })();
+    if (finoPuntero && !sinMovimiento && $('#cursor')) {
+      document.documentElement.classList.add('con-cursor');
+      const cur = $('#cursor'), aro = $('.cursor-aro', cur), punto = $('.cursor-punto', cur), txt = $('#cursorTxt');
+      let mx = -100, my = -100, ax = -100, ay = -100;
+      addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; cur.classList.remove('oculto'); }, { passive: true });
+      document.addEventListener('pointerleave', () => cur.classList.add('oculto'));
+      (function seguir() {
+        ax += (mx - ax) * .2; ay += (my - ay) * .2;
+        punto.style.transform = `translate(${mx}px, ${my}px)`; aro.style.transform = `translate(${ax}px, ${ay}px)`;
+        requestAnimationFrame(seguir);
+      })();
+      document.addEventListener('pointerover', (e) => {
+        const conTxt = e.target.closest('[data-cursor]'), inter = e.target.closest('a, button, select, input, label, textarea');
+        const sobreBoton = inter && conTxt && conTxt.contains(inter) && inter.matches('button');
+        cur.classList.toggle('texto', !!conTxt && !sobreBoton);
+        cur.classList.toggle('sobre', (!conTxt || sobreBoton) && !!inter);
+        if (conTxt) txt.textContent = conTxt.dataset.cursor;
+      });
+    }
+
+    // lista de cotización
+    document.addEventListener('click', async (e) => {
+      const ag = e.target.closest('[data-agregar]');
+      if (ag) {
+        e.preventDefault(); e.stopPropagation();
+        const prods = await catalogo().catch(() => []);
+        const p = prods.find((x) => x.id === ag.dataset.agregar);
+        if (p) { lista.agregar(p); ag.classList.add('en-lista'); if (ag.classList.contains('prod-mas')) ag.innerHTML = LISTO; }
+        return;
+      }
+      if (e.target.closest('[data-abrir-lista]')) { e.preventDefault(); abrirLista(true); return; }
+      if (e.target.closest('[data-cerrar-lista]')) { abrirLista(false); return; }
+      const m = e.target.closest('[data-mas]'), me = e.target.closest('[data-menos]'), q = e.target.closest('[data-quitar]');
+      if (m) lista.cambiar(m.dataset.mas, 1);
+      if (me) lista.cambiar(me.dataset.menos, -1);
+      if (q) lista.quitar(q.dataset.quitar);
+    });
+    $('#listaEnviar')?.addEventListener('click', () => {
+      const items = lista.get(), veh = $('#listaVeh').value.trim(), nota = $('#listaNota').value.trim();
+      const txt = `Hola IS Performance, quiero cotizar:\n${items.map((i) => `• ${i.qty > 1 ? i.qty + ' × ' : ''}${i.nombre}`).join('\n')}${veh ? `\nMi camioneta: ${veh}` : ''}${nota ? `\nNota: ${nota}` : ''}`;
+      open(wa(txt), '_blank', 'noopener');
+    });
+    addEventListener('storage', (e) => { if (e.key === 'isp_cotizacion') pintarLista(); });
+    pintarLista();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+
+  window.ISC = { $, $$, finoPuntero, sinMovimiento, WA, AGENDA, pesos, esc, slug, sinTilde, wa, FLECHA, MAS, LISTO, techo, catalogo, ordenar, vehiculo, calce, selectores, tarjeta, precioHtml, animarNumero, arrastre, lista, aviso, abrirLista };
+})();

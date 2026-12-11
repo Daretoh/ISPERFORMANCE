@@ -1,104 +1,125 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CL">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Producto — ISperformance</title>
-  <meta name="description" content="Tapas, pisaderas, barras y accesorios para camionetas y 4x4 en Puerto Montt." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=54" />
-  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=54" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121317">
+<link rel="icon" type="image/svg+xml" href="media/isperformance-isotipo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css?v=202612111133">
+<title>Producto · IS Performance</title>
+<meta name="description" content="Equipamiento 4x4 para tu camioneta en IS Performance, Puerto Montt. Revisa si le queda a tu modelo y cotiza por WhatsApp.">
 </head>
-<body class="subpage isperformance-page">
+<body class="pag-producto">
+<div class="progreso" aria-hidden="true"><span id="progreso"></span></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-aro"><b id="cursorTxt"></b></span><span class="cursor-punto"></span></div>
 
-  <!-- NAV -->
-  <nav class="navbar">
-    <div class="container nav-container">
-      <a href="/" class="logo">
-        <img src="assets/images/ISperformanceLogo.svg" alt="ISperformance" class="logo-img" />
-      </a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="/" class="nav-link nav-home" aria-label="Inicio" title="Inicio"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/><path d="M9 21v-6h6v6"/></svg></a></li>
-        <li class="nav-has-dropdown">
-          <a href="productos.html" class="nav-link active">
-            Equipamiento
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-          </a>
-          <div class="nav-dropdown">
-            <a href="productos.html?categoria=tapas" class="nav-dropdown-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
-              Tapas de Cajón
-            </a>
-            <a href="productos.html?categoria=pisaderas" class="nav-dropdown-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-              Pisaderas &amp; Estribos
-            </a>
-            <a href="productos.html?categoria=barras" class="nav-dropdown-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              Barras Antivuelco
-            </a>
-            <a href="productos.html?categoria=accesorios" class="nav-dropdown-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
-              Accesorios
-            </a>
-          </div>
-        </li>
-        <li><a href="detailing.html" class="nav-link">Detailing</a></li>
-        <li><a href="/#contacto" class="nav-link">Contacto</a></li>
-      </ul>
-      <div class="nav-right">
-        <a href="https://wa.me/56985615636" class="nav-wa-btn" target="_blank" rel="noopener" aria-label="WhatsApp">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.108.55 4.086 1.512 5.802L0 24l6.389-1.674A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.371l-.36-.213-3.724.976.994-3.622-.234-.373A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
-          <span>Cotizar</span>
-        </a>
-        <button class="nav-cart-btn" id="nav-cart-btn" aria-label="Ver carrito">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-          </svg>
-          <span class="cart-badge" style="display:none">0</span>
-        </button>
-        <button class="menu-toggle" id="menuToggle" aria-label="Menú">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
+<!-- ============ BARRA ============ -->
+<header class="barra" id="barra">
+  <a class="barra-logo" href="index.html#inicio" aria-label="IS Performance, inicio">
+    <img src="media/isperformance-logo.svg" alt="IS Performance" width="96" height="57">
+  </a>
+  <nav class="barra-nav" aria-label="Principal">
+    <a href="detailing.html" data-pagina="detailing">Detailing</a>
+    <a href="productos.html" data-pagina="productos">Equipamiento 4x4</a>
+    <a href="index.html#cotizar">Cotizar</a>
+    <a href="index.html#empresas">Empresas</a>
+    <a href="index.html#taller">El taller</a>
   </nav>
+  <div class="barra-acc">
+    <button class="ico-bt lista-bt" type="button" data-abrir-lista aria-label="Mi cotización">
+      <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="lista-n" hidden>0</span>
+    </button>
+    <a class="ico-bt ico-wa" href="https://wa.me/56985615636" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7a12 12 0 0 0 5.7 1.4c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3ZM12 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 0 1-1.5-5.2c0-5.4 4.4-9.8 9.9-9.8 2.6 0 5.1 1 7 2.9a9.8 9.8 0 0 1 2.9 7c0 5.4-4.5 9.7-10 9.7Zm5.4-7.3c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/></svg>
+    </a>
+    <a class="bt bt-naranja bt-chico" href="https://espacio.haulmer.com/03dc5954-30d4-48da-a122-aa4ece4c8d8f/IS%20Performance/appointment/e20be485-6c06-4f50-a116-983900cd14b4" target="_blank" rel="noopener">Reservar hora</a>
+    <button class="menu-bt" id="menuBt" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
 
-  <section class="producto-back" style="padding-top:100px">
-    <div class="container">
-      <a href="productos.html" class="back-link">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        Volver a la tienda
-      </a>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav>
+    <a href="detailing.html" data-pagina="detailing"><small>01</small>Detailing</a>
+    <a href="productos.html" data-pagina="productos"><small>02</small>Equipamiento 4x4</a>
+    <a href="index.html#cotizar"><small>03</small>Cotizar</a>
+    <a href="index.html#empresas"><small>04</small>Empresas</a>
+    <a href="index.html#taller"><small>05</small>El taller</a>
+  </nav>
+  <div class="menu-pie">
+    <span>Calle Italia 1965 · Puerto Montt</span>
+    <a href="https://wa.me/56985615636" target="_blank" rel="noopener">+56 9 8561 5636</a>
+  </div>
+</div>
+
+<!-- ============ LISTA DE COTIZACIÓN ============ -->
+<div class="lista-velo" data-cerrar-lista></div>
+<aside class="lista" id="lista" aria-hidden="true" aria-label="Mi cotización">
+  <div class="lista-cab">
+    <div><small>Equipamiento</small><h2>Mi cotización</h2></div>
+    <button class="lista-cerrar" type="button" data-cerrar-lista aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="lista-items" id="listaItems"></div>
+  <div class="lista-pie" id="listaPie" hidden>
+    <label class="lista-campo"><span>Tu camioneta</span><input id="listaVeh" type="text" placeholder="Ej: Toyota Hilux 2021 doble cabina" autocomplete="off"></label>
+    <label class="lista-campo"><span>Nota (opcional)</span><input id="listaNota" type="text" placeholder="Color, instalación, plazo…" autocomplete="off"></label>
+    <div class="lista-total"><span>Referencial</span><b id="listaTotal">$0</b></div>
+    <button class="bt bt-naranja bt-ancho" id="listaEnviar" type="button">Pedir cotización por WhatsApp</button>
+    <p class="lista-nota">Precios netos de referencia: te confirmamos precio, stock y plazo antes de cualquier compra.</p>
+  </div>
+</aside>
+
+
+<main class="ficha" id="ficha" aria-busy="true">
+  <div class="f-grid">
+    <div class="esqueleto esq-foto"></div>
+    <div class="f-info"><div class="esqueleto esq-linea"></div><div class="esqueleto esq-titulo"></div><div class="esqueleto esq-linea"></div><div class="esqueleto esq-bloque"></div></div>
+  </div>
+</main>
+
+<section class="relacionados" id="relacionados" hidden>
+  <div class="cab">
+    <p class="ceja">También para tu camioneta</p>
+    <h2 class="titulo-l" id="relTitulo">Más de esta categoría</h2>
+  </div>
+  <div class="riel" id="relRiel" data-cursor="Arrastra"></div>
+</section>
+
+<div class="caja-luz" id="cajaLuz" aria-hidden="true">
+  <button class="cl-cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="cl-ant" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <img alt="">
+  <button class="cl-sig" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <span class="cl-n"></span>
+</div>
+
+<footer class="pie">
+  <div class="pie-grid">
+    <div class="pie-marca">
+      <img src="media/isperformance-logo.svg" alt="IS Performance" width="96" height="57">
+      <p>Detailing, protección y equipamiento 4x4 en Puerto Montt.</p>
     </div>
-  </section>
+    <div><small>Taller</small><a href="detailing.html">Detailing y protección</a><a href="productos.html">Equipamiento 4x4</a><a href="index.html#cotizar">Cotizador</a><a href="index.html#empresas">Convenio empresas</a></div>
+    <div><small>Contacto</small><a href="https://wa.me/56985615636" target="_blank" rel="noopener">+56 9 8561 5636</a><a href="https://www.google.com/maps/dir//Calle+Italia+%231965+Puerto+Montt+Chile" target="_blank" rel="noopener">Calle Italia 1965, Puerto Montt</a><a href="https://espacio.haulmer.com/03dc5954-30d4-48da-a122-aa4ece4c8d8f/IS%20Performance/appointment/e20be485-6c06-4f50-a116-983900cd14b4" target="_blank" rel="noopener">Reservar hora</a></div>
+    <div><small>Síguenos</small><a href="https://www.instagram.com/isperformance.pm/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@isperformanceptomontt" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/profile.php?id=61585534560813" target="_blank" rel="noopener">Facebook</a><a href="https://share.google/ZZUDD11KU1LqO59Zy" target="_blank" rel="noopener">Reseñas en Google</a></div>
+  </div>
+  <div class="pie-legal">
+    <span>© <span class="ano-actual">2026</span> Innovación y Servicios Performance SpA · parte de IS Group</span>
+    <a href="#">Volver arriba ↑</a>
+  </div>
+</footer>
 
-  <section class="producto-detalle">
-    <div class="container" id="detalle-container">
-      <div class="detalle-loading">Cargando producto...</div>
-    </div>
-  </section>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container footer-content">
-      <div class="footer-brand">
-        <img src="assets/images/ISperformanceLogo.svg" alt="ISperformance" class="logo-img" />
-      </div>
-      <div class="footer-links">
-        <a href="/" class="footer-link">Volver al inicio</a>
-      </div>
-      <p class="footer-isg" style="font-size:.8rem;color:var(--gray-400);margin:0;max-width:640px;line-height:1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>IS Performance opera con <strong>ISgestión</strong>, la plataforma de gestión de IS GROUP: trabajos, personal, documentación y finanzas respaldados en un solo lugar.</p>
-      <p class="footer-copy">© 2026 ISperformance — IS GROUP. Todos los derechos reservados.</p>
-    </div>
-  </footer>
+<div class="movil-cta">
+  <button type="button" id="ctaAgregar">Agregar</button>
+  <a class="naranja-bg" id="ctaWa" href="https://wa.me/56985615636" target="_blank" rel="noopener">Consultar</a>
+</div>
 
-  <script src="js/main.js?v=54"></script>
-  <script src="js/carrito.js?v=54"></script>
-  <script src="js/productos.js?v=54"></script>
-  <script src="js/detalle.js?v=54"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="js/comun.js?v=202612111133"></script>
+<script src="js/producto.js?v=202612111133"></script>
 </body>
 </html>

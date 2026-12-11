@@ -1,424 +1,419 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CL">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ISperformance - Detailing & Equipamiento</title>
-  <meta name="description" content="ISperformance - Taller de detailing automotriz y equipamiento." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=54" />
-  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=54" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121317">
+<link rel="icon" type="image/svg+xml" href="media/isperformance-isotipo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css?v=202612111133">
+<title>IS Performance · Detailing y equipamiento 4x4 en Puerto Montt</title>
+<meta name="description" content="Taller de detailing, protección cerámica y equipamiento 4x4 en Puerto Montt. Cotiza en línea por tamaño de vehículo, equipa tu camioneta y reserva tu hora.">
+<link rel="preload" as="image" href="media/ranger-taller-hexagonos.webp">
 </head>
-<body class="subpage isperformance-page">
+<body>
 
-  <!-- NAV -->
-  <nav class="navbar">
-    <div class="container nav-container">
-      <a href="/" class="logo">
-        <img src="assets/images/ISperformanceLogo.svg" alt="ISperformance" class="logo-img" />
-      </a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="/" class="nav-link nav-home" aria-label="Inicio" title="Inicio"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/><path d="M9 21v-6h6v6"/></svg></a></li>
-        <li class="nav-has-dropdown">
-          <a href="productos.html" class="nav-link">
-            Equipamiento
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-          </a>
-          <div class="nav-dropdown">
-            <a href="productos.html?categoria=tapas" class="nav-dropdown-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
-              Tapas de Cajón
-            </a>
-            <a href="productos.html?categoria=pisaderas" class="nav-dropdown-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-              Pisaderas &amp; Estribos
-            </a>
-            <a href="productos.html?categoria=barras" class="nav-dropdown-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              Barras Antivuelco
-            </a>
-            <a href="productos.html?categoria=accesorios" class="nav-dropdown-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
-              Accesorios
-            </a>
-          </div>
-        </li>
-        <li><a href="detailing.html" class="nav-link">Detailing</a></li>
-        <li><a href="#contacto" class="nav-link">Contacto</a></li>
-      </ul>
-      <div class="nav-right">
-        <div class="nav-search-bar" id="nav-search-bar">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          <input type="text" id="nav-buscar-texto" placeholder="Buscar producto..." autocomplete="off" />
-          <button class="nav-search-clear" id="nav-buscar-clear" style="display:none" aria-label="Limpiar">✕</button>
-        </div>
-        <a href="https://wa.me/56985615636" class="nav-wa-btn" target="_blank" rel="noopener" aria-label="WhatsApp">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.108.55 4.086 1.512 5.802L0 24l6.389-1.674A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.371l-.36-.213-3.724.976.994-3.622-.234-.373A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
-          <span>Cotizar</span>
-        </a>
-        <button class="nav-cart-btn" id="nav-cart-btn" aria-label="Ver carrito">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-          </svg>
-          <span class="cart-badge" style="display:none">0</span>
-        </button>
-        <button class="menu-toggle" id="menuToggle" aria-label="Menú">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
+<!-- ============ CARGA ============ -->
+<div class="carga" id="carga" aria-hidden="true">
+  <svg class="carga-hex" viewBox="0 0 100 100"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/></svg>
+  <span class="carga-n" id="cargaN">00</span>
+</div>
+
+<div class="progreso" aria-hidden="true"><span id="progreso"></span></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-aro"><b id="cursorTxt"></b></span><span class="cursor-punto"></span></div>
+
+<!-- ============ BARRA ============ -->
+<header class="barra" id="barra">
+  <a class="barra-logo" href="#inicio" aria-label="IS Performance, inicio">
+    <img src="media/isperformance-logo.svg" alt="IS Performance" width="96" height="57">
+  </a>
+  <nav class="barra-nav" aria-label="Principal">
+    <a href="detailing.html" data-pagina="detailing">Detailing</a>
+    <a href="productos.html" data-pagina="productos">Equipamiento 4x4</a>
+    <a href="#cotizar">Cotizar</a>
+    <a href="#empresas">Empresas</a>
+    <a href="#taller">El taller</a>
   </nav>
-
-  <!-- HERO -->
-  <section class="page-hero slide-section slide-center">
-
-    <!-- Carrusel de fondo del hero -->
-    <div class="hero-carousel" aria-hidden="true">
-      <div class="hero-slide active">
-        <video src="assets/videos/banner-web.mp4?q=2" autoplay muted loop playsinline preload="auto" poster="assets/images/hero/banner-web-poster.jpg?q=2"></video>
-      </div>
-      <div class="hero-slide">
-        <img src="assets/images/hero/portada-v2.png" alt="" />
-      </div>
-    </div>
-    <button class="hero-car-btn hero-car-prev" aria-label="Anterior" type="button">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+  <div class="barra-acc">
+    <button class="ico-bt lista-bt" type="button" data-abrir-lista aria-label="Mi cotización">
+      <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="lista-n" hidden>0</span>
     </button>
-    <button class="hero-car-btn hero-car-next" aria-label="Siguiente" type="button">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
-    </button>
+    <a class="ico-bt ico-wa" href="https://wa.me/56985615636" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7a12 12 0 0 0 5.7 1.4c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3ZM12 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 0 1-1.5-5.2c0-5.4 4.4-9.8 9.9-9.8 2.6 0 5.1 1 7 2.9a9.8 9.8 0 0 1 2.9 7c0 5.4-4.5 9.7-10 9.7Zm5.4-7.3c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/></svg>
+    </a>
+    <a class="bt bt-naranja bt-chico" href="https://espacio.haulmer.com/03dc5954-30d4-48da-a122-aa4ece4c8d8f/IS%20Performance/appointment/e20be485-6c06-4f50-a116-983900cd14b4" target="_blank" rel="noopener">Reservar hora</a>
+    <button class="menu-bt" id="menuBt" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
 
-    <div class="container page-hero-content">
-      <h1 class="page-hero-title">ISperformance</h1>
-      <p class="page-hero-sub">Detailing &amp; Equipamiento</p>
-      <p class="page-hero-desc">
-        Taller especializado en detailing automotriz profesional,
-        pulido, protección cerámica y equipamiento para vehículos.
-      </p>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav>
+    <a href="detailing.html" data-pagina="detailing"><small>01</small>Detailing</a>
+    <a href="productos.html" data-pagina="productos"><small>02</small>Equipamiento 4x4</a>
+    <a href="#cotizar"><small>03</small>Cotizar</a>
+    <a href="#empresas"><small>04</small>Empresas</a>
+    <a href="#taller"><small>05</small>El taller</a>
+  </nav>
+  <div class="menu-pie">
+    <span>Calle Italia 1965 · Puerto Montt</span>
+    <a href="https://wa.me/56985615636" target="_blank" rel="noopener">+56 9 8561 5636</a>
+  </div>
+</div>
 
-      <p class="hero-dos-tipos">Ofrecemos <strong>dos tipos de productos</strong>:</p>
-      <div class="hero-accesos">
+<!-- ============ LISTA DE COTIZACIÓN ============ -->
+<div class="lista-velo" data-cerrar-lista></div>
+<aside class="lista" id="lista" aria-hidden="true" aria-label="Mi cotización">
+  <div class="lista-cab">
+    <div><small>Equipamiento</small><h2>Mi cotización</h2></div>
+    <button class="lista-cerrar" type="button" data-cerrar-lista aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="lista-items" id="listaItems"></div>
+  <div class="lista-pie" id="listaPie" hidden>
+    <label class="lista-campo"><span>Tu camioneta</span><input id="listaVeh" type="text" placeholder="Ej: Toyota Hilux 2021 doble cabina" autocomplete="off"></label>
+    <label class="lista-campo"><span>Nota (opcional)</span><input id="listaNota" type="text" placeholder="Color, instalación, plazo…" autocomplete="off"></label>
+    <div class="lista-total"><span>Referencial</span><b id="listaTotal">$0</b></div>
+    <button class="bt bt-naranja bt-ancho" id="listaEnviar" type="button">Pedir cotización por WhatsApp</button>
+    <p class="lista-nota">Precios netos de referencia: te confirmamos precio, stock y plazo antes de cualquier compra.</p>
+  </div>
+</aside>
 
-        <!-- SERVICIOS -->
-        <div class="hero-acceso hero-acceso--serv">
-          <span class="hero-acceso-badge hero-acceso-badge--serv">Servicios</span>
-          <div class="hero-acceso-ico">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 20a4 4 0 0 1-4-4c0-2 1.5-3.5 3-5.5S9 6 12 3c3 3 4.5 5.5 6 7.5s3 3.5 3 5.5a4 4 0 0 1-4 4z"/></svg>
-          </div>
-          <h3 class="hero-acceso-titulo">Detailing &amp; Lavado de autos</h3>
-          <p class="hero-acceso-desc">Lavado, pulido, protección cerámica y detallado interior para tu vehículo.</p>
-          <a href="detailing.html" class="hero-acceso-cta">
-            Ver servicios
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-        </div>
 
-        <!-- EQUIPAMIENTO -->
-        <div class="hero-acceso hero-acceso--equipo">
-          <span class="hero-acceso-badge hero-acceso-badge--equipo">Equipamiento 4x4</span>
-          <h3 class="hero-acceso-titulo">Accesorios para tu camioneta</h3>
-          <p class="hero-acceso-desc">Tapas, pisaderas, barras y más. Filtra por tu vehículo:</p>
-          <div class="hero-filtro">
-            <div class="hero-filtro-row">
-              <select id="hero-marca">
-                <option value="">Marca</option>
-              </select>
-              <select id="hero-modelo" disabled>
-                <option value="">Modelo</option>
-              </select>
-              <select id="hero-ano" disabled>
-                <option value="">Año</option>
-              </select>
-              <button id="hero-buscar" class="hero-buscar-btn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                Ver productos
-              </button>
-            </div>
-          </div>
-          <div class="hero-search-bar">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            <input type="text" id="producto-buscar-texto" placeholder="O busca por nombre de producto..." autocomplete="off" />
-            <button class="producto-search-clear" id="producto-buscar-clear" style="display:none" aria-label="Limpiar">✕</button>
-          </div>
-        </div>
+<main>
 
-      </div>
-    </div>
-    <div class="scroll-hint">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-      <span>Conoce nuestros servicios</span>
-    </div>
-  </section>
+<!-- ============ PORTADA ============ -->
+<section class="portada" id="inicio">
+  <canvas class="hex-techo" id="hexTecho" aria-hidden="true"></canvas>
+  <div class="portada-grano" aria-hidden="true"></div>
 
-  <!-- TRUST BADGES -->
-  <div class="trust-strip">
-    <div class="container">
-      <div class="trust-grid">
-        <div class="trust-item">
-          <div class="trust-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
-          <div class="trust-text">
-            <strong>Instalación en tienda</strong>
-            <span>Calle Italia #1965, Puerto Montt</span>
-          </div>
-        </div>
-        <div class="trust-sep"></div>
-        <div class="trust-item">
-          <div class="trust-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <div class="trust-text">
-            <strong>Garantía de producto</strong>
-            <span>Respaldo directo con el fabricante</span>
-          </div>
-        </div>
-        <div class="trust-sep"></div>
-        <div class="trust-item">
-          <div class="trust-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          </div>
-          <div class="trust-text">
-            <strong>Cotización a tu medida</strong>
-            <span>Precio según tu camioneta</span>
-          </div>
-        </div>
-        <div class="trust-sep"></div>
-        <div class="trust-item">
-          <div class="trust-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <div class="trust-text">
-            <strong>Respuesta rápida</strong>
-            <span>WhatsApp en horario laboral</span>
-          </div>
-        </div>
-      </div>
+  <div class="portada-txt">
+    <p class="ceja"><span class="punto"></span>Detailing · Protección · Equipamiento 4x4 — Puerto Montt</p>
+    <h1 class="titulo-xl" data-partir>
+      <span>Bajo esta luz</span>
+      <span>no se esconde</span>
+      <span class="naranja">ninguna raya.</span>
+    </h1>
+    <p class="portada-bajada">Trabajamos cada vehículo bajo iluminación hexagonal: ves lo mismo que vemos nosotros, antes y después. Para tu auto, tu camioneta o la flota de tu empresa.</p>
+    <div class="portada-bts">
+      <a class="bt bt-naranja" href="#cotizar" data-iman>Cotiza tu detailing <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="bt bt-linea" href="#equipamiento" data-iman>Equipa tu camioneta</a>
     </div>
   </div>
 
-  <!-- CATEGORÍAS VISUALES -->
-  <!-- EQUIPOS / TIENDA -->
-  <section class="equipos-tienda slide-section slide-top bg-slide-dim reveal" id="equipos">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Equipamiento 4x4</span>
-        <h2 class="section-title">Tienda de equipos</h2>
-        <p class="section-desc">Busca productos compatibles con tu vehículo.</p>
+  <figure class="portada-video">
+    <video src="media/clip-reflejos.mp4" poster="media/clip-reflejos.jpg" autoplay muted loop playsinline preload="auto"></video>
+    <figcaption><span class="rec"></span>Grabado en el taller · Calle Italia 1965</figcaption>
+  </figure>
+
+  <ul class="portada-datos">
+    <li><b>4 tamaños</b><span>Precio según tu vehículo, sin sorpresas</span></li>
+    <li><b>En línea</b><span>Cotiza aquí y reserva tu hora</span></li>
+    <li><b>Empresas</b><span>Convenio con factura y orden de compra</span></li>
+    <li><b>Un taller</b><span>Detailing y equipamiento en el mismo lugar</span></li>
+  </ul>
+
+  <a class="bajar" href="#detailing" aria-label="Bajar"><span></span></a>
+</section>
+
+<!-- ============ DOS CAMINOS ============ -->
+<section class="caminos" id="detailing">
+  <div class="cab">
+    <p class="ceja">Dos especialidades, un mismo estándar</p>
+    <h2 class="titulo-l" data-revelar>¿Qué necesita tu vehículo hoy?</h2>
+  </div>
+  <div class="caminos-paneles">
+    <a class="panel" href="#cotizar" data-video data-cursor="Cotizar">
+      <video src="media/clip-taller.mp4" poster="media/clip-taller.jpg" muted loop playsinline preload="metadata"></video>
+      <div class="panel-velo"></div>
+      <div class="panel-txt">
+        <span class="panel-n">01</span>
+        <h3>Detailing y protección</h3>
+        <p>Lavado técnico, pulido de pintura, cerámicos de 1 a 3 años, interior a vapor y preparación para la venta.</p>
+        <ul><li>Limpieza</li><li>Pulido</li><li>Cerámico</li><li>Interior</li></ul>
+        <span class="panel-ir">Calcular mi precio <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
-
-      <!-- Categorías: accesos rápidos compactos -->
-      <div class="cat-chips">
-        <a href="productos.html?categoria=tapas" class="cat-chip">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-          Tapas &amp; Lonas
-        </a>
-        <a href="productos.html?categoria=pisaderas" class="cat-chip">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-          Pisaderas &amp; Estribos
-        </a>
-        <a href="productos.html?categoria=barras" class="cat-chip">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M8 11h8M12 7v8"/></svg>
-          Barras Antivuelco
-        </a>
-        <a href="productos.html?categoria=accesorios" class="cat-chip">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
-          Accesorios
-        </a>
+    </a>
+    <a class="panel" href="#equipamiento" data-video data-cursor="Buscar">
+      <video src="media/clip-llanta-pisadera.mp4" poster="media/clip-llanta-pisadera.jpg" muted loop playsinline preload="metadata"></video>
+      <div class="panel-velo"></div>
+      <div class="panel-txt">
+        <span class="panel-n">02</span>
+        <h3>Equipamiento 4x4</h3>
+        <p>Tapas de tolva, pisaderas, barras y accesorios para tu modelo exacto, con instalación en el taller.</p>
+        <ul><li>Tapas</li><li>Pisaderas</li><li>Barras</li><li>Accesorios</li></ul>
+        <span class="panel-ir">Buscar para mi camioneta <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
+    </a>
+  </div>
+</section>
 
-      <!-- Selects ocultos: el hero-filtro los controla via filtros.js -->
-      <div style="display:none" aria-hidden="true">
-        <select id="filtro-marca"><option value="">Cargando...</option></select>
-        <select id="filtro-modelo"><option value=""></option></select>
-        <select id="filtro-ano"><option value=""></option></select>
-        <button id="filtro-buscar"></button>
-        <button id="filtro-limpiar"></button>
+<!-- ============ FRANJA ============ -->
+<div class="franja" aria-hidden="true">
+  <div class="franja-fila" data-vel="1"><span>Lavado técnico</span><i></i><span>Pulido</span><i></i><span>Cerámico</span><i></i><span>Interior a vapor</span><i></i><span>Lavado técnico</span><i></i><span>Pulido</span><i></i><span>Cerámico</span><i></i><span>Interior a vapor</span><i></i></div>
+  <div class="franja-fila franja-2" data-vel="-1"><span>Tapas de tolva</span><i></i><span>Pisaderas</span><i></i><span>Barras</span><i></i><span>Accesorios 4x4</span><i></i><span>Tapas de tolva</span><i></i><span>Pisaderas</span><i></i><span>Barras</span><i></i><span>Accesorios 4x4</span><i></i></div>
+</div>
+
+<!-- ============ ANTES / DESPUÉS ============ -->
+<section class="comparar">
+  <div class="comparar-txt">
+    <p class="ceja ceja-osc">Trabajo real, sin filtros</p>
+    <h2 class="titulo-l" data-revelar>Arrastra.<br>Compara.</h2>
+    <p>Fotos de una misma Ford Ranger antes y después de pasar por el taller. Mueve la línea para ver la diferencia.</p>
+    <div class="selector" role="tablist" aria-label="Elegir comparación">
+      <button class="activo" role="tab" aria-selected="true" data-antes="media/ranger-llanta-antes.webp" data-despues="media/ranger-llanta-despues.webp" data-nota="Llanta y neumático: limpieza profunda, descontaminación y acondicionador.">Llanta</button>
+      <button role="tab" aria-selected="false" data-antes="media/ranger-pisadera-antes.webp" data-despues="media/ranger-pisadera-despues.webp" data-nota="Pisadera y plásticos: limpieza y restauración del negro original.">Pisadera</button>
+    </div>
+    <p class="comparar-nota" id="compNota">Llanta y neumático: limpieza profunda, descontaminación y acondicionador.</p>
+  </div>
+  <div class="comparador" id="comparador" style="--pos:50%" data-cursor="Arrastra">
+    <img class="comp-despues" src="media/ranger-llanta-despues.webp" alt="Después" draggable="false">
+    <div class="comp-antes"><img src="media/ranger-llanta-antes.webp" alt="Antes" draggable="false"></div>
+    <span class="comp-et comp-et-a">Antes</span>
+    <span class="comp-et comp-et-d">Después</span>
+    <div class="comp-linea"><span class="comp-tirador"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+    <input class="comp-rango" type="range" min="0" max="100" value="50" aria-label="Mover comparación antes y después">
+  </div>
+</section>
+
+<!-- ============ PROCESO (horizontal) ============ -->
+<section class="proceso" id="proceso">
+  <div class="proceso-pin">
+    <div class="proceso-cab">
+      <p class="ceja">Cómo trabajamos</p>
+      <h2 class="titulo-l">Seis pasos.<br><span class="gris">Cero atajos.</span></h2>
+      <div class="proceso-barra"><span id="procesoAvance"></span></div>
+    </div>
+    <div class="proceso-pista" id="procesoPista">
+      <article class="paso">
+        <span class="paso-n">01</span>
+        <div class="paso-foto"><img src="media/ranger-capo-hexagonos.webp" alt="Capó de camioneta bajo luz hexagonal" loading="lazy"></div>
+        <h3>Inspección bajo la luz</h3>
+        <p>Revisamos la pintura bajo los hexágonos: rayas, hologramas y manchas quedan a la vista antes de empezar.</p>
+      </article>
+      <article class="paso">
+        <span class="paso-n">02</span>
+        <div class="paso-foto"><img src="media/lavado-espuma.webp" alt="Lavado con espuma activa" loading="lazy"></div>
+        <h3>Lavado y descontaminación</h3>
+        <p>Espuma activa, lavado seguro y descontaminación de pintura para no rayar lo que vamos a corregir.</p>
+      </article>
+      <article class="paso">
+        <span class="paso-n">03</span>
+        <div class="paso-foto"><img src="media/pulido-capo.webp" alt="Pulido de capó con máquina" loading="lazy"></div>
+        <h3>Corrección de pintura</h3>
+        <p>Pulido por etapas según el estado del barniz: estándar para rayas superficiales, premium para las profundas.</p>
+      </article>
+      <article class="paso">
+        <span class="paso-n">04</span>
+        <div class="paso-foto"><img src="media/ppf-hexagonos-vertical.webp" alt="Aplicación de protección en el capó" loading="lazy"></div>
+        <h3>Protección</h3>
+        <p>Sellado sintético o cerámico de 1, 2 o 3 años en pintura y vidrios: brillo que dura y agua que resbala.</p>
+      </article>
+      <article class="paso">
+        <span class="paso-n">05</span>
+        <div class="paso-foto"><img src="media/interior-vapor-03.webp" alt="Limpieza de interior con vapor" loading="lazy"></div>
+        <h3>Interior</h3>
+        <p>Vapor, extracción y bactericida en tapiz, alfombras, cielo y plásticos. Sin olores, sin manchas.</p>
+      </article>
+      <article class="paso">
+        <span class="paso-n">06</span>
+        <div class="paso-foto"><img src="media/ranger-frente-reflejos.webp" alt="Camioneta terminada con reflejos" loading="lazy"></div>
+        <h3>Entrega</h3>
+        <p>Lo revisas con nosotros bajo la misma luz con la que empezamos. Si no te convence, no está terminado.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COTIZADOR ============ -->
+<section class="cotizar" id="cotizar">
+  <div class="cab cab-osc">
+    <p class="ceja ceja-osc">Cotizador de detailing</p>
+    <h2 class="titulo-l" data-revelar>Tu precio en tres toques.</h2>
+    <p class="cab-bajada">Precios por tamaño de vehículo. Elige el tuyo, suma servicios y envíanos la cotización por WhatsApp o reserva directo.</p>
+  </div>
+
+  <div class="cot">
+    <div class="cot-pasos">
+      <div class="cot-bloque">
+        <h3><span>1</span>¿Qué vehículo tienes?</h3>
+        <div class="tallas" id="tallas" role="radiogroup" aria-label="Tamaño del vehículo"></div>
       </div>
-
-      <div class="equipos-total" id="equipos-total">0 productos</div>
-
-      <div id="equipos-resultados">
-        <div class="equipos-empty">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          <p>Selecciona un vehículo para ver productos compatibles.</p>
-        </div>
+      <div class="cot-bloque">
+        <h3><span>2</span>¿Qué quieres hacerle?</h3>
+        <div class="cats" id="cats" role="tablist"></div>
+        <div class="servs" id="servs"></div>
       </div>
     </div>
-  </section>
 
-  <!-- MARCAS / PROVEEDORES -->
-  <section class="marcas" id="marcas">
-    <div class="marcas-track">
-      <div class="marcas-strip">
-        <span class="marca-chip is-big"><img src="assets/images/marcas/upol.png?v=54" alt="U-POL" loading="lazy" /></span>
-        <span class="marca-chip"><img src="assets/images/marcas/eox.png?v=54" alt="EOX" loading="lazy" /></span>
-        <span class="marca-chip"><img src="assets/images/marcas/keko.png?v=54" alt="Keko" loading="lazy" /></span>
-        <span class="marca-chip"><img src="assets/images/marcas/retrax.png?v=54" alt="Retrax" loading="lazy" /></span>
-        <span class="marca-chip is-big"><img src="assets/images/marcas/bulx.png?v=54" alt="BULX15" loading="lazy" /></span>
-        <span class="marca-chip is-big"><img src="assets/images/marcas/menzerna.png?v=54" alt="Menzerna" loading="lazy" /></span>
-        <span class="marca-chip is-big"><img src="assets/images/marcas/vonixx.png?v=54" alt="Vonixx" loading="lazy" /></span>
-        <span class="marca-chip is-big"><img src="assets/images/marcas/upol.png?v=54" alt="U-POL" loading="lazy" /></span>
-        <span class="marca-chip"><img src="assets/images/marcas/eox.png?v=54" alt="EOX" loading="lazy" /></span>
-        <span class="marca-chip"><img src="assets/images/marcas/keko.png?v=54" alt="Keko" loading="lazy" /></span>
-        <span class="marca-chip"><img src="assets/images/marcas/retrax.png?v=54" alt="Retrax" loading="lazy" /></span>
-        <span class="marca-chip is-big"><img src="assets/images/marcas/bulx.png?v=54" alt="BULX15" loading="lazy" /></span>
-        <span class="marca-chip is-big"><img src="assets/images/marcas/menzerna.png?v=54" alt="Menzerna" loading="lazy" /></span>
-        <span class="marca-chip is-big"><img src="assets/images/marcas/vonixx.png?v=54" alt="Vonixx" loading="lazy" /></span>
+    <aside class="cot-resumen" id="resumen" aria-live="polite">
+      <h3><span>3</span>Tu cotización</h3>
+      <div class="res-vehiculo" id="resVeh"></div>
+      <ul class="res-lista" id="resLista"><li class="res-vacio">Elige uno o más servicios.</li></ul>
+      <div class="res-total">
+        <span>Total referencial</span>
+        <b id="resTotal">$0</b>
+      </div>
+      <p class="res-nota">Precio referencial: lo confirmamos al ver el vehículo. Los servicios sin precio fijo se cotizan aparte.</p>
+      <a class="bt bt-naranja bt-ancho" id="resWa" href="https://wa.me/56985615636" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <a class="bt bt-linea-osc bt-ancho" href="https://espacio.haulmer.com/03dc5954-30d4-48da-a122-aa4ece4c8d8f/IS%20Performance/appointment/e20be485-6c06-4f50-a116-983900cd14b4" target="_blank" rel="noopener">Reservar hora</a>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ EQUIPAMIENTO ============ -->
+<section class="equipo4x4" id="equipamiento">
+  <div class="eq-fondo" aria-hidden="true"><img src="media/ranger-tolva-barra.webp" alt=""></div>
+  <div class="cab">
+    <p class="ceja">Equipamiento 4x4</p>
+    <h2 class="titulo-l" data-revelar>Equipa tu camioneta.<br><span class="gris">Solo lo que le queda.</span></h2>
+  </div>
+
+  <div class="buscador" id="buscador">
+    <label class="campo"><span>Marca</span><select id="bMarca"><option value="">Todas</option></select></label>
+    <label class="campo"><span>Modelo</span><select id="bModelo" disabled><option value="">Elige marca</option></select></label>
+    <label class="campo"><span>Año</span><select id="bAno" disabled><option value="">Cualquiera</option></select></label>
+    <div class="buscador-res"><b id="bTotal">—</b><span>productos</span></div>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="riel-env">
+    <div class="riel" id="riel" tabindex="0" aria-label="Productos compatibles" data-cursor="Arrastra">
+      <div class="riel-cargando">Cargando catálogo…</div>
+    </div>
+    <div class="riel-ctl">
+      <button id="rielIzq" aria-label="Anteriores"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button id="rielDer" aria-label="Siguientes"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      <a class="bt bt-linea" id="verTienda" href="productos.html">Ver toda la tienda</a>
+    </div>
+  </div>
+
+  <div class="marcas" aria-label="Marcas con las que trabajamos">
+    <div class="marcas-pista">
+      <img src="media/marcas/retrax.png" alt="Retrax"><img src="media/marcas/bulx.png" alt="Bulx"><img src="media/marcas/eox.png" alt="EOX"><img src="media/marcas/keko.png" alt="Keko"><img src="media/marcas/menzerna.png" alt="Menzerna"><img src="media/marcas/upol.png" alt="U-POL"><img src="media/marcas/vonixx.png" alt="Vonixx">
+      <img src="media/marcas/retrax.png" alt="" aria-hidden="true"><img src="media/marcas/bulx.png" alt="" aria-hidden="true"><img src="media/marcas/eox.png" alt="" aria-hidden="true"><img src="media/marcas/keko.png" alt="" aria-hidden="true"><img src="media/marcas/menzerna.png" alt="" aria-hidden="true"><img src="media/marcas/upol.png" alt="" aria-hidden="true"><img src="media/marcas/vonixx.png" alt="" aria-hidden="true">
+    </div>
+  </div>
+</section>
+
+<!-- ============ EMPRESAS ============ -->
+<section class="empresas" id="empresas">
+  <div class="emp-grid">
+    <div class="emp-txt">
+      <p class="ceja ceja-osc">Convenio para empresas</p>
+      <h2 class="titulo-l" data-revelar>Tu flota trabaja.<br>Nosotros la cuidamos.</h2>
+      <p class="emp-bajada">Camionetas de faena, autos de ejecutivos o la flota completa: un solo taller para limpiar, proteger y equipar, con la administración resuelta.</p>
+      <ol class="emp-lista">
+        <li><b>Una factura al mes</b><span>Todos los vehículos atendidos en un cierre mensual, con el detalle por patente.</span></li>
+        <li><b>Con tu orden de compra</b><span>Trabajamos con la OC de tu empresa y la referenciamos en la factura.</span></li>
+        <li><b>Precio por tamaño</b><span>Tarifa clara por tipo de vehículo: sabes cuánto cuesta antes de enviarlo.</span></li>
+        <li><b>Detailing y equipamiento</b><span>Lavado, protección, tapas, pisaderas y barras en el mismo lugar.</span></li>
+      </ol>
+      <a class="bt bt-naranja" id="empWa" href="https://wa.me/56985615636" target="_blank" rel="noopener" data-iman>Conversemos tu convenio</a>
+    </div>
+    <div class="emp-fotos">
+      <figure class="emp-f1"><video src="media/clip-pickups-blancas.mp4" poster="media/clip-pickups-blancas.jpg" muted loop playsinline preload="metadata" data-auto></video></figure>
+      <figure class="emp-f2"><img src="media/camionetas-blancas-taller.webp" alt="Camionetas blancas de empresa en el taller" loading="lazy"></figure>
+    </div>
+  </div>
+  <div class="clientes">
+    <p>Empresas que ya confían en nosotros</p>
+    <div class="clientes-fila">
+      <img src="media/clientes/guillermo.png" alt="Guillermo Morales" loading="lazy">
+      <img src="media/clientes/catatumbo.png" alt="Catatumbo" loading="lazy">
+      <img src="media/clientes/bloquesur.png" alt="Bloquesur" loading="lazy">
+      <img src="media/clientes/underdeep.png" alt="Underdeep" loading="lazy">
+      <img src="media/clientes/sti.png" alt="STI" loading="lazy">
+      <img src="media/clientes/hervag.png" alt="Hervag" loading="lazy">
+      <img src="media/clientes/lobo.png" alt="Lobo" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ============ TALLER ============ -->
+<section class="taller" id="taller">
+  <div class="taller-foto">
+    <img src="media/taller-muro.webp" alt="Equipo de IS Performance en el taller" loading="lazy" data-paralaje>
+    <div class="taller-velo"></div>
+    <div class="taller-txt">
+      <p class="ceja">El taller</p>
+      <h2 class="titulo-xl" data-revelar>Calle Italia 1965.<br><span class="naranja">Pasa a verlo.</span></h2>
+    </div>
+    <button class="punto-info" style="left:58%;top:16%" aria-label="El taller"><span></span><em>Detailing y equipamiento bajo el mismo techo, en Calle Italia 1965.</em></button>
+    <button class="punto-info" style="left:84%;top:86%" aria-label="Piso técnico"><span></span><em>Piso técnico modular, pensado para trabajar con agua todo el día.</em></button>
+    <button class="punto-info" style="left:44%;top:40%" aria-label="Nuestro equipo"><span></span><em>El equipo que recibe, trabaja y entrega tu vehículo.</em></button>
+  </div>
+
+  <div class="reels">
+    <div class="reels-cab">
+      <h3 class="titulo-m">Lo que pasa en el taller,<br>todos los días.</h3>
+      <div class="redes">
+        <a href="https://www.instagram.com/isperformance.pm/" target="_blank" rel="noopener">Instagram <small>@isperformance.pm</small></a>
+        <a href="https://www.tiktok.com/@isperformanceptomontt" target="_blank" rel="noopener">TikTok <small>@isperformanceptomontt</small></a>
       </div>
     </div>
-  </section>
-
-  <!-- SERVICIOS (resumen con barra lateral) -->
-  <section class="servicios slide-section slide-top bg-slide-alt reveal" id="servicios">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Detailing</span>
-        <h2 class="section-title">Nuestros servicios</h2>
-        <p class="section-desc">Elige una categoría y mira qué incluye. Los precios completos por talla están en la página de Detailing.</p>
-      </div>
-      <div class="serv-side">
-        <aside class="serv-side-nav" id="servSideNav">
-          <button class="ss-cat on" data-c="limpieza">Limpieza <span>4</span></button>
-          <button class="ss-cat" data-c="pulido">Pulido de pintura <span>2</span></button>
-          <button class="ss-cat" data-c="ceramica">Protección cerámica <span>4</span></button>
-          <button class="ss-cat" data-c="interior">Detallado interior <span>4</span></button>
-          <button class="ss-cat" data-c="especiales">Especiales <span>2</span></button>
-        </aside>
-        <div class="serv-side-panel" id="servSidePanel"></div>
-      </div>
-      <div style="text-align:center;margin-top:28px">
-        <a href="detailing.html#servicios" class="btn btn-primary">Ver catálogo completo con precios →</a>
-      </div>
+    <div class="reels-fila">
+      <figure><video src="media/clip-bmw-hexagonos.mp4" poster="media/clip-bmw-hexagonos.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Bajo los hexágonos</figcaption></figure>
+      <figure><video src="media/clip-pulido-bmw-mazda.mp4" poster="media/clip-pulido-bmw-mazda.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Pulido</figcaption></figure>
+      <figure><video src="media/clip-interior-vapor.mp4" poster="media/clip-interior-vapor.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Interior a vapor</figcaption></figure>
+      <figure><video src="media/clip-antes.mp4" poster="media/clip-antes.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Recepción</figcaption></figure>
+      <figure><video src="media/clip-l200-flota.mp4" poster="media/clip-l200-flota.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Flotas</figcaption></figure>
     </div>
-  </section>
-  <script>
-    (function(){
-      var SERV = {
-        limpieza: [
-          {n:"Core — Básica", d:"Lavado exterior con espuma, aspirado básico, cera de mantención.", p:"$35k–$55k"},
-          {n:"Advance — Intermedia", d:"Detallado exterior e interior + sellado sintético (2-3 meses).", p:"$50k–$65k"},
-          {n:"Pro — Avanzada", d:"Limpieza profunda, descontaminación y protección cerámica (3-6 meses).", p:"$80k–$100k"},
-          {n:"Limpieza de motor", d:"Desengrase seguro del compartimiento, sin afectar lo eléctrico.", p:"$25k–$45k"}
-        ],
-        pulido: [
-          {n:"Pulido Estándar", d:"Corrección del barniz, elimina rayas superficiales, recupera brillo.", p:"$120k–$170k"},
-          {n:"Pulido Premium", d:"Corrección avanzada, reduce rayas medias y profundas.", p:"$170k–$230k"}
-        ],
-        ceramica: [
-          {n:"Cerámico 1 año", d:"Recubrimiento con preparación completa. Pintura y vidrios.", p:"$200k–$350k"},
-          {n:"Cerámico 2 años", d:"Protección extendida con pulido estándar y limpieza de motor.", p:"$250k–$400k"},
-          {n:"Cerámico 3 años", d:"Máxima protección con pulido premium de preparación.", p:"$300k–$450k"},
-          {n:"Mantención cerámica", d:"Cuidado periódico que reactiva el efecto hidrofóbico.", p:"$45k–$65k"}
-        ],
-        interior: [
-          {n:"Detallado Integral Interior", d:"Limpieza profunda de tapiz, asientos, cielo y plásticos.", p:"$130k–$200k"},
-          {n:"Detallado Integral Full", d:"Restauración completa interior y exterior.", p:"$260k–$400k"},
-          {n:"Limpieza profunda de asientos", d:"Lavado con extracción y bactericida, cuero si aplica.", p:"$80k–$100k"},
-          {n:"Tratamiento interior de techo", d:"Limpieza cuidadosa del cielo con productos seguros.", p:"desde $40k"}
-        ],
-        especiales: [
-          {n:"Tratamiento de vidrios", d:"Sellado cerámico hidrorrepelente, mejora visibilidad en lluvia.", p:"$30k–$70k"},
-          {n:"Preparación para la venta", d:"Mejora la presentación para publicar o vender el vehículo.", p:"$90k–$150k"}
-        ]
-      };
-      var panel = document.getElementById("servSidePanel");
-      var nav = document.getElementById("servSideNav");
-      if(!panel || !nav) return;
-      function render(cat){
-        panel.innerHTML = (SERV[cat]||[]).map(function(s){
-          return '<div class="ss-item"><div><p class="n">'+s.n+'</p><p class="d">'+s.d+'</p></div><span class="p">'+s.p+'</span></div>';
-        }).join("");
-      }
-      nav.addEventListener("click", function(ev){
-        var b = ev.target.closest(".ss-cat"); if(!b) return;
-        nav.querySelectorAll(".ss-cat").forEach(function(x){ x.classList.toggle("on", x===b); });
-        render(b.dataset.c);
-      });
-      render("limpieza");
-    })();
-  </script>
+  </div>
+</section>
 
-  <!-- CONTACTO -->
-  <section class="contacto slide-section slide-center bg-slide-dark reveal" id="contacto">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Contacto</span>
-        <h2 class="section-title">Agenda tu servicio</h2>
-      </div>
-      <div class="contacto-grid">
-        <div class="contacto-info">
-          <div class="contacto-item">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <span>4x4.lsperformance@gmail.com</span>
-          </div>
-          <div class="contacto-item">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <span>+56 9 8561 5636</span>
-          </div>
-          <div class="contacto-item">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Calle Italia #1965, Puerto Montt, Chile</span>
-          </div>
-          <div class="contacto-social">
-            <a href="https://wa.me/56985615636" target="_blank" rel="noopener noreferrer" class="social-link" title="WhatsApp">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            </a>
-            <a href="https://www.instagram.com/isperformance.pm/" target="_blank" rel="noopener noreferrer" class="social-link" title="Instagram">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162S8.597 18.162 12 18.162 18.162 15.403 18.162 12 15.403 5.838 12 5.838zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            </a>
-            <a href="https://www.tiktok.com/@isperformanceptomontt" target="_blank" rel="noopener noreferrer" class="social-link" title="TikTok">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-            </a>
-            <a href="https://www.facebook.com/profile.php?id=61585534560813" target="_blank" rel="noopener noreferrer" class="social-link" title="Facebook">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            </a>
-            <a href="https://linktr.ee/isperformance.pm" target="_blank" rel="noopener noreferrer" class="social-link" title="Linktree">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            </a>
-          </div>
-          <p style="font-size:0.82rem;color:var(--gray-400);margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
-            <a href="https://share.google/ZZUDD11KU1LqO59Zy" target="_blank" rel="noopener noreferrer" style="color:var(--orange-500);">⭐ Deja tu reseña</a>
-          </p>
-          <div class="contacto-mapa">
-            <iframe src="https://www.google.com/maps?q=Calle+Italia+%231965+Puerto+Montt+Chile&output=embed" loading="lazy" title="Mapa de ubicación"></iframe>
-            <a href="https://www.google.com/maps/dir//Calle+Italia+%231965+Puerto+Montt+Chile" target="_blank" rel="noopener noreferrer" class="contacto-mapa-link">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              Cómo llegar
-              <span>↗</span>
-            </a>
-          </div>
-        </div>
-        <form class="contacto-form">
-          <input type="text" placeholder="Tu nombre" required />
-          <input type="email" placeholder="Tu correo" required />
-          <textarea rows="4" placeholder="Describe tu vehículo y el servicio que buscas..." required></textarea>
-          <button type="submit" class="btn btn-primary">Solicitar cotización</button>
-        </form>
-      </div>
+<!-- ============ CIERRE ============ -->
+<section class="cierre" id="contacto">
+  <canvas class="hex-techo hex-cierre" id="hexCierre" aria-hidden="true"></canvas>
+  <div class="cierre-txt">
+    <h2 class="titulo-xxl" data-revelar>¿Lo vemos<br><span class="naranja">bajo la luz?</span></h2>
+    <div class="portada-bts">
+      <a class="bt bt-naranja bt-grande" href="https://espacio.haulmer.com/03dc5954-30d4-48da-a122-aa4ece4c8d8f/IS%20Performance/appointment/e20be485-6c06-4f50-a116-983900cd14b4" target="_blank" rel="noopener" data-iman>Reservar hora</a>
+      <a class="bt bt-linea bt-grande" href="https://wa.me/56985615636?text=Hola%20IS%20Performance%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" data-iman>Escribir por WhatsApp</a>
     </div>
-  </section>
+  </div>
+  <div class="cierre-datos">
+    <div><small>Dónde</small><a href="https://www.google.com/maps/dir//Calle+Italia+%231965+Puerto+Montt+Chile" target="_blank" rel="noopener">Calle Italia 1965<br>Puerto Montt</a></div>
+    <div><small>WhatsApp</small><a href="https://wa.me/56985615636" target="_blank" rel="noopener">+56 9 8561 5636</a></div>
+    <div><small>Redes</small><a href="https://www.instagram.com/isperformance.pm/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@isperformanceptomontt" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.facebook.com/profile.php?id=61585534560813" target="_blank" rel="noopener">Facebook</a></div>
+    <div><small>Tu opinión</small><a href="https://share.google/ZZUDD11KU1LqO59Zy" target="_blank" rel="noopener">Déjanos tu reseña en Google</a></div>
+  </div>
+  <div class="mapa">
+    <iframe title="Mapa del taller" src="https://www.google.com/maps?q=Calle+Italia+%231965+Puerto+Montt+Chile&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container footer-content">
-      <div class="footer-brand">
-        <img src="assets/images/ISperformanceLogo.svg" alt="ISperformance" class="logo-img" />
-      </div>
-      <div class="footer-links">
-        <a href="/" class="footer-link">Volver al inicio</a>
-      </div>
-      <p class="footer-isg" style="font-size:.8rem;color:var(--gray-400);margin:0;max-width:640px;line-height:1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>IS Performance opera con <strong>ISgestión</strong>, la plataforma de gestión de IS GROUP: trabajos, personal, documentación y finanzas respaldados en un solo lugar.</p>
-      <p class="footer-copy">© 2026 ISperformance — IS GROUP. Todos los derechos reservados.</p>
+</main>
+
+<footer class="pie">
+  <div class="pie-grid">
+    <div class="pie-marca">
+      <img src="media/isperformance-logo.svg" alt="IS Performance" width="96" height="57">
+      <p>Detailing, protección y equipamiento 4x4 en Puerto Montt.</p>
     </div>
-  </footer>
+    <div><small>Taller</small><a href="detailing.html">Detailing y protección</a><a href="productos.html">Equipamiento 4x4</a><a href="#cotizar">Cotizador</a><a href="#empresas">Convenio empresas</a></div>
+    <div><small>Contacto</small><a href="https://wa.me/56985615636" target="_blank" rel="noopener">+56 9 8561 5636</a><a href="https://www.google.com/maps/dir//Calle+Italia+%231965+Puerto+Montt+Chile" target="_blank" rel="noopener">Calle Italia 1965, Puerto Montt</a><a href="https://espacio.haulmer.com/03dc5954-30d4-48da-a122-aa4ece4c8d8f/IS%20Performance/appointment/e20be485-6c06-4f50-a116-983900cd14b4" target="_blank" rel="noopener">Reservar hora</a></div>
+    <div><small>Síguenos</small><a href="https://www.instagram.com/isperformance.pm/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@isperformanceptomontt" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/profile.php?id=61585534560813" target="_blank" rel="noopener">Facebook</a><a href="https://share.google/ZZUDD11KU1LqO59Zy" target="_blank" rel="noopener">Reseñas en Google</a></div>
+  </div>
+  <div class="pie-legal">
+    <span>© <span class="ano-actual">2026</span> Innovación y Servicios Performance SpA · parte de IS Group</span>
+    <a href="#">Volver arriba ↑</a>
+  </div>
+</footer>
 
-  <script src="js/main.js?v=54"></script>
-  <script src="js/carrito.js?v=54"></script>
-  <script src="js/productos.js?v=54"></script>
-  <script src="js/filtros.js?v=54"></script>
+
+<!-- Barra fija del teléfono -->
+<div class="movil-cta">
+  <a href="#cotizar" id="ctaCot">Cotizar</a>
+  <a class="naranja-bg" href="https://espacio.haulmer.com/03dc5954-30d4-48da-a122-aa4ece4c8d8f/IS%20Performance/appointment/e20be485-6c06-4f50-a116-983900cd14b4" target="_blank" rel="noopener">Reservar hora</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/comun.js?v=202612111133"></script>
+<script src="js/datos.js?v=202612111133"></script>
+<script src="js/app.js?v=202612111133"></script>
 </body>
 </html>
