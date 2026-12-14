@@ -1,12 +1,13 @@
 /* IS Performance · tienda completa */
 (() => {
   'use strict';
-  const { $, $$, esc, sinTilde, techo, catalogo, ordenar, calce, selectores, tarjeta, animarNumero, vehiculo, wa } = window.ISC;
+  const { $, $$, esc, sinTilde, techo, catalogo, packs, ordenar, calce, precioPara, pesos, selectores, tarjeta, animarNumero, vehiculo, wa, lista } = window.ISC;
   techo($('#hexTienda'), { horizonte: .5, encender: 1100, intensidad: .85 });
 
   const grid = $('#grid'), bTexto = $('#bTexto'), orden = $('#orden');
   const url = new URLSearchParams(location.search);
-  let productos = [], cat = url.get('cat') || '', sel;
+  let productos = [], listaPacks = [], cat = url.get('cat') || '', sel;
+  const elegidos = {};   // pack → grupo → producto que eligió el cliente (si no, el más barato para su camioneta)
   bTexto.value = url.get('q') || '';
   if (url.get('orden')) orden.value = url.get('orden');
 
@@ -43,17 +44,62 @@
       tVeh.innerHTML = `<span><b>${esc(vt)}</b> · ${si} producto${si === 1 ? '' : 's'} que le quedan${l.length > si ? ` y ${l.length - si} universales para consultar` : ''}</span><button type="button" id="quitarVeh">Quitar camioneta</button>`;
       $('#quitarVeh').onclick = () => sel.poner({});
     }
+    pintarPacks(!cat && !bTexto.value.trim());
     grid.innerHTML = l.length ? l.map((p, i) => tarjeta(p, i, !!v.marca)).join('')
       : `<div class="t-vacio"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><h3>Nada por aquí todavía</h3><p>No tenemos ${esc(bTexto.value.trim() || 'productos')} cargados${vt ? ' para ' + esc(vt) : ''}. Escríbenos y lo buscamos.</p><a class="bt bt-naranja" href="${wa(`Hola IS Performance, busco ${bTexto.value.trim() || 'equipamiento'}${vt ? ' para mi ' + vt : ''}. ¿Lo tienen o lo pueden conseguir?`)}" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>`;
     $('#bandaWa').href = wa(`Hola IS Performance, busco equipamiento${vt ? ' para mi ' + vt : ''}: `);
     recordarUrl();
   }
+  /* ---- Packs: en cada grupo el cliente elige una opción (solo las que le quedan a su camioneta); total con descuento ---- */
+  function armarPack(k) {
+    // Cada parte tiene que quedarle a la camioneta: si falta una (una SUV no tiene batea), el pack no se ofrece
+    const grupos = [...new Set(k.items.map((i) => i.grupo))].map((g) => ({ g, ops: k.items.filter((i) => i.grupo === g && calce(i.p) !== 'no').map((i) => i.p) }));
+    if (grupos.some((x) => !x.ops.length)) return { partes: [], suma: 0, total: 0 };
+    const sel = (elegidos[k.id] ||= {});
+    const partes = grupos.map((x) => {
+      const p = x.ops.find((o) => o.id === sel[x.g]) || x.ops.slice().sort((a, b) => (precioPara(a).precio || 1e12) - (precioPara(b).precio || 1e12))[0];
+      return { ...x, p, pr: precioPara(p) };
+    });
+    const suma = partes.reduce((n, x) => n + (x.pr.precio || 0), 0);
+    return { partes, suma, total: Math.round(suma * (1 - k.descuento / 100)), varia: partes.some((x) => x.pr.varia), falta: partes.some((x) => !x.pr.precio) };
+  }
+  function pintarPacks(mostrar) {
+    const caja = $('#packs');
+    const ks = listaPacks.map((k) => ({ k, a: armarPack(k) })).filter((x) => x.a.partes.length >= 2);
+    caja.hidden = !mostrar || !ks.length;
+    if (caja.hidden) return;
+    const vt = vehiculo.texto();
+    caja.innerHTML = `<div class="packs-cab"><h2>Packs con descuento</h2><p>Elige una opción en cada parte${vt ? `: solo te mostramos lo que le queda a tu <b>${esc(vt)}</b>` : '. Elige tu camioneta arriba para ver solo lo que le queda'}.</p></div>
+      <div class="packs-grid">${ks.map(({ k, a }) => `<article class="pack" data-pack="${esc(k.id)}">
+        <header>${k.descuento ? `<span class="pack-dcto">${k.descuento} % dcto.</span>` : ''}<h3>${esc(k.nombre)}</h3>${k.resumen ? `<p>${esc(k.resumen)}</p>` : ''}</header>
+        <div class="pack-partes">${a.partes.map((x) => `<label class="pack-parte"><span>${esc(x.g)}</span>
+          ${x.ops.length > 1 ? `<select data-grupo="${esc(x.g)}">${x.ops.map((o) => `<option value="${esc(o.id)}"${o.id === x.p.id ? ' selected' : ''}>${esc(o.nombre)}</option>`).join('')}</select>` : `<a href="producto?id=${encodeURIComponent(x.p.id)}">${esc(x.p.nombre)}</a>`}
+          <b>${x.pr.precio ? `${x.pr.varia ? 'desde ' : ''}${pesos(x.pr.precio)}` : 'a cotizar'}</b></label>`).join('')}</div>
+        <footer><div class="pack-total">${a.suma ? `${k.descuento ? `<s>${pesos(a.suma)}</s>` : ''}<b>${a.varia ? 'Desde ' : ''}${pesos(a.total)}<small>+ IVA</small></b>${a.falta ? '<small>más las partes a cotizar</small>' : ''}` : '<b>Precio a cotizar</b>'}</div>
+          <button class="bt bt-naranja" type="button" data-agregar-pack="${esc(k.id)}">Agregar pack</button></footer>
+      </article>`).join('')}</div>`;
+  }
+  $('#packs').addEventListener('change', (e) => {
+    const s = e.target.closest('select[data-grupo]'), k = e.target.closest('[data-pack]');
+    if (!s || !k) return;
+    (elegidos[k.dataset.pack] ||= {})[s.dataset.grupo] = s.value;
+    pintarPacks(true);
+  });
+  $('#packs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-agregar-pack]');
+    if (!b) return;
+    const k = listaPacks.find((x) => x.id === b.dataset.agregarPack), a = armarPack(k), vt = vehiculo.texto();
+    lista.agregarPack({ id: `pack-${k.id}-${a.partes.map((x) => x.p.id).join('+')}`, nombre: `Pack ${k.nombre}${k.descuento ? ` (${k.descuento} % dcto.)` : ''}${vt ? ` para ${vt}` : ''}`,
+      partes: a.partes.map((x) => x.p.nombre), imagen: a.partes[0]?.p.fotos[0] || '', precio: a.suma ? a.total : 0, varia: a.varia || a.falta });
+    b.textContent = 'Agregado'; setTimeout(() => { b.textContent = 'Agregar pack'; }, 1600);
+  });
+
   $('#chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; cat = b.dataset.c; pintar(); });
   let tq; bTexto.addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(pintar, 160); });
   orden.addEventListener('change', pintar);
 
-  catalogo().then((p) => {
-    productos = p;
+  Promise.all([catalogo(), packs()]).then(([p, k]) => {
+    productos = p; listaPacks = k;
     sel = selectores({ marca: $('#bMarca'), modelo: $('#bModelo'), ano: $('#bAno') }, productos, pintar);
     pintar();
   }).catch(() => {

@@ -1047,3 +1047,30 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .enl-pie p { margin: 14px 0 0; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--niebla); }
 .enl-entra { animation: enl-sube .8s var(--suave) both; }
 @keyframes enl-sube { from { opacity: 0; transform: translateY(18px); } }
+
+/* Packs (Catálogo 008) */
+.packs { margin: 6px 0 44px; }
+.packs[hidden] { display: none; }
+.packs-cab h2 { font-size: 1.6rem; margin: 0 0 6px; }
+.packs-cab p { color: var(--niebla); margin: 0 0 18px; }
+.packs-cab b { color: var(--naranja-2); }
+.packs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 18px; }
+.pack { display: flex; flex-direction: column; gap: 16px; padding: 22px; border-radius: var(--radio); background: var(--acero); box-shadow: inset 0 0 0 1px var(--linea); }
+.pack header h3 { font-size: 1.3rem; margin: 6px 0 4px; }
+.pack header p { color: #c4c4cb; margin: 0; font-size: .92rem; }
+.pack-dcto { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--naranja); color: #fff; font-size: .72rem; font-weight: 700; }
+.pack-partes { display: flex; flex-direction: column; gap: 8px; }
+.pack-parte { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,.05); }
+.pack-parte > span { grid-column: 1 / -1; color: var(--niebla); font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.pack-parte select { min-width: 0; appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: #fff; font: 600 .95rem var(--f); padding: 2px 0; cursor: pointer; outline: none; text-decoration: underline dotted rgba(255,255,255,.35); text-underline-offset: 4px; }
+.pack-parte select option { background: var(--grafito); color: #fff; }
+.pack-parte a { font-weight: 600; font-size: .95rem; }
+.pack-parte b { font-size: .88rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pack footer { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.pack-total { display: flex; flex-direction: column; }
+.pack-total s { color: var(--niebla); font-size: .85rem; }
+.pack-total b { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.pack-total b small { font-size: .72rem; color: var(--niebla); font-weight: 500; margin-left: 4px; }
+.pack-total > small { color: var(--niebla); font-size: .78rem; }
+.lista-partes { display: block; color: var(--niebla); font-size: .76rem; margin: 2px 0; }
+.pack-parte select { padding-right: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6e00' stroke-width='2.6'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right center / 14px; text-overflow: ellipsis; }

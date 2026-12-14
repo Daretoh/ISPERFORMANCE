@@ -141,7 +141,8 @@
     const a = +v.ano;
     return p.veh.filter((x) => x.marca === v.marca && (!v.modelo || x.modelo === v.modelo) && (!a || (a >= x.desde && a <= x.hasta)));
   }
-  let promesa = null;
+  let promesa = null, listaPacks = [];
+  const packs = () => catalogo().then(() => listaPacks);
   function catalogo() {
     if (promesa) return promesa;
     promesa = fetch(CATALOGO).then((r) => { if (!r.ok) throw new Error('catálogo ' + r.status); return r.json(); }).then((d) => {
@@ -149,7 +150,7 @@
       const marca = Object.fromEntries((d.marcas || []).map((m) => [m.id, m]));
       const tipo = Object.fromEntries((d.tipos || []).map((t) => [t.id, t]));   // qué es cada cosa (ISgestión, Catálogo 006)
       const usados = new Set();
-      return d.productos.map((p) => {
+      const ps = d.productos.map((p) => {
         let id = slug(p.nombre) || p.id;
         if (usados.has(id)) id += '-' + p.id.slice(0, 4);
         usados.add(id);
@@ -163,6 +164,11 @@
           veh: p.versiones.filter((v) => v.marca).map((v) => { const marca = marcaUnica(v.marca); return { marca, ...partirModelo(marca, v.modelo), variante: v.variante || '', desde: v.desde || 1990, hasta: v.hasta || ANO_HOY, cabina: v.cabina || '', precio: v.precio || 0 }; }),
         };
       });
+      // Packs (Catálogo 008): grupos de productos alternativos con descuento
+      const porUuid = Object.fromEntries(ps.map((p) => [p.uuid, p]));
+      listaPacks = (d.packs || []).map((k) => ({ id: k.id, nombre: k.nombre, resumen: k.resumen || '', desc: k.descripcion || '', descuento: +k.descuento || 0,
+        items: (k.items || []).map((i) => ({ grupo: i.grupo, p: porUuid[i.producto_id] })).filter((i) => i.p) })).filter((k) => k.items.length);
+      return ps;
     });
     promesa.catch(() => { promesa = null; });
     return promesa;
@@ -253,6 +259,12 @@
     get() { try { return JSON.parse(localStorage.getItem('isp_cotizacion') || '[]'); } catch { return []; } },
     guardar(items) { localStorage.setItem('isp_cotizacion', JSON.stringify(items)); pintarLista(); },
     tiene(id) { return lista.get().some((x) => x.id === id); },
+    // Pack armado: una línea con lo elegido en cada grupo y el total con su descuento
+    agregarPack(k) {
+      const items = lista.get(), x = items.find((i) => i.id === k.id);
+      if (x) x.qty = (x.qty || 1) + 1; else items.push({ id: k.id, pack: true, nombre: k.nombre, partes: k.partes, imagen: k.imagen || '', precio: k.precio || 0, varia: !!k.varia, qty: 1 });
+      lista.guardar(items); aviso(`<b>${esc(k.nombre)}</b> quedó en tu cotización`, true);
+    },
     agregar(p) {
       const items = lista.get(), x = items.find((i) => i.id === p.id);
       const pr = p.veh ? precioPara(p) : p;   // con camioneta elegida, su precio
@@ -275,8 +287,8 @@
     }
     $('#listaPie').hidden = false;
     cuerpo.innerHTML = items.map((i) => `<div class="lista-item">
-      <a href="producto?id=${encodeURIComponent(i.id)}" class="lista-foto">${i.imagen ? `<img src="${esc(i.imagen)}" alt="">` : ''}</a>
-      <div class="lista-txt"><a href="producto?id=${encodeURIComponent(i.id)}">${esc(i.nombre)}</a><span>${i.precio ? (i.varia === false ? '' : 'Desde ') + pesos(i.precio) + ' + IVA' : 'Precio a cotizar'}</span>
+      <a href="${i.pack ? 'productos#packs' : `producto?id=${encodeURIComponent(i.id)}`}" class="lista-foto">${i.imagen ? `<img src="${esc(i.imagen)}" alt="">` : ''}</a>
+      <div class="lista-txt"><a href="${i.pack ? 'productos#packs' : `producto?id=${encodeURIComponent(i.id)}`}">${esc(i.nombre)}</a>${i.pack && i.partes?.length ? `<small class="lista-partes">${i.partes.map(esc).join(' · ')}</small>` : ''}<span>${i.precio ? (i.varia === false ? '' : 'Desde ') + pesos(i.precio) + ' + IVA' : 'Precio a cotizar'}</span>
         <div class="lista-cant"><button data-menos="${esc(i.id)}" aria-label="Uno menos">−</button><b>${i.qty || 1}</b><button data-mas="${esc(i.id)}" aria-label="Uno más">+</button><button class="lista-quitar" data-quitar="${esc(i.id)}">Quitar</button></div></div>
     </div>`).join('');
     const total = items.reduce((a, i) => a + (i.precio || 0) * (i.qty || 1), 0);
@@ -429,7 +441,7 @@
       if (!$('#listaAcepto').checked) { error('Marca la casilla para que podamos contactarte.'); return; }
       error('');
       try { localStorage.setItem('isp_contacto', JSON.stringify({ nombre, telefono })); } catch {}
-      const lineas = items.map((i) => `• ${i.qty > 1 ? i.qty + ' × ' : ''}${i.nombre}${i.precio ? ` (${i.varia === false ? '' : 'desde '}${pesos(i.precio)} + IVA)` : ''}`);
+      const lineas = items.map((i) => `• ${i.qty > 1 ? i.qty + ' × ' : ''}${i.nombre}${i.pack && i.partes?.length ? `: ${i.partes.join(' + ')}` : ''}${i.precio ? ` (${i.varia === false ? '' : 'desde '}${pesos(i.precio)} + IVA)` : ''}`);
       // WhatsApp se abre ya (si se abre después de esperar, el navegador lo bloquea) y se le pone la dirección al final
       const ventana = open('', '_blank');
       if (ventana) ventana.opener = null;
@@ -462,5 +474,5 @@
     set(v) { localStorage.setItem('isp_detailing', JSON.stringify(v || {})); },
   };
 
-  window.ISC = { $, $$, finoPuntero, sinMovimiento, WA, AGENDA, pesos, esc, slug, sinTilde, wa, FLECHA, MAS, LISTO, techo, catalogo, ordenar, vehiculo, calce, versionesPara, selectores, tarjeta, precioHtml, animarNumero, arrastre, lista, aviso, abrirLista, detailing };
+  window.ISC = { $, $$, finoPuntero, sinMovimiento, WA, AGENDA, pesos, esc, slug, sinTilde, wa, FLECHA, MAS, LISTO, techo, catalogo, ordenar, vehiculo, calce, versionesPara, precioPara, packs, selectores, tarjeta, precioHtml, animarNumero, arrastre, lista, aviso, abrirLista, detailing };
 })();
