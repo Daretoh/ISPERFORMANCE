@@ -179,13 +179,21 @@
     return { poner(v2) { vehiculo.set(v2); marca.value = v2.marca || ''; llenarModelos(); modelo.value = v2.modelo || ''; llenarAnos(); ano.value = v2.ano || ''; alCambiar?.(); } };
   }
 
+  // Precio de la tarjeta: con camioneta elegida, el de sus versiones (no el más barato de todo el producto)
+  function precioPara(p, v = vehiculo.get()) {
+    if (!v.marca || !p.veh.length) return { precio: p.precio, varia: p.varia };
+    const a = +v.ano;
+    const ps = p.veh.filter((x) => x.marca === v.marca && (!v.modelo || x.modelo === v.modelo) && (!a || (a >= x.desde && a <= x.hasta))).map((x) => x.precio).filter((x) => x > 0);
+    return ps.length ? { precio: Math.min(...ps), varia: new Set(ps).size > 1 } : { precio: p.precio, varia: p.varia };
+  }
   const precioHtml = (p) => p.precio ? `${p.varia ? 'Desde ' : ''}${pesos(p.precio)}<small>+ IVA</small>` : 'Cotizar';
   function tarjeta(p, i = 0, conCalce = false) {
     const c = conCalce ? calce(p) : '';
+    const pr = c === 'si' ? precioPara(p) : p;
     return `<a class="prod" href="producto?id=${encodeURIComponent(p.id)}" style="animation-delay:${Math.min(i, 8) * 45}ms">
       <div class="prod-foto">${p.fotos[0] ? `<img src="${esc(p.fotos[0])}" alt="${esc(p.nombre)}" loading="lazy">` : '<div class="prod-sinfoto"></div>'}${p.fotos[1] ? `<img src="${esc(p.fotos[1])}" alt="" loading="lazy">` : ''}${p.sec ? `<span class="prod-sec">${esc(p.sec)}</span>` : ''}${c ? `<span class="prod-calce ${c}">${c === 'si' ? 'Le queda a tu camioneta' : 'Consulta si le queda'}</span>` : ''}</div>
       <div class="prod-txt"><small${p.tipoInfo?.resumen ? ` title="${esc(p.tipoInfo.resumen)}"` : ''}>${esc(p.tipo || p.cat)}${p.marca ? ' · ' + esc(p.marca) : ''}</small><h4>${esc(p.nombre)}</h4>
-        <div class="prod-precio"><b>${precioHtml(p)}</b><button class="prod-mas${lista.tiene(p.id) ? ' en-lista' : ''}" type="button" data-agregar="${esc(p.id)}" aria-label="Agregar ${esc(p.nombre)} a la cotización">${lista.tiene(p.id) ? LISTO : MAS}</button></div></div>
+        <div class="prod-precio"><b>${precioHtml(pr)}</b><button class="prod-mas${lista.tiene(p.id) ? ' en-lista' : ''}" type="button" data-agregar="${esc(p.id)}" aria-label="Agregar ${esc(p.nombre)} a la cotización">${lista.tiene(p.id) ? LISTO : MAS}</button></div></div>
     </a>`;
   }
   function animarNumero(el, v) {
