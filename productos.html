@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=202612132331">
+<link rel="stylesheet" href="css/app.css?v=202612141259">
 <title>Equipamiento 4x4 · Tienda IS Performance</title>
 <meta name="description" content="Tapas de tolva, pisaderas, barras y accesorios para tu camioneta. Busca por marca, modelo y año y cotiza por WhatsApp con IS Performance, Puerto Montt.">
 </head>
@@ -64,9 +64,16 @@
   </div>
   <div class="lista-items" id="listaItems"></div>
   <div class="lista-pie" id="listaPie" hidden>
+    <div class="lista-dos">
+      <label class="lista-campo"><span>Tu nombre</span><input id="listaNombre" type="text" maxlength="80" autocomplete="name" placeholder="Nombre y apellido"></label>
+      <label class="lista-campo"><span>Tu teléfono</span><input id="listaTel" type="tel" maxlength="25" autocomplete="tel" placeholder="9 1234 5678"></label>
+    </div>
     <label class="lista-campo"><span>Tu camioneta</span><input id="listaVeh" type="text" placeholder="Ej: Toyota Hilux 2021 doble cabina" autocomplete="off"></label>
     <label class="lista-campo"><span>Nota (opcional)</span><input id="listaNota" type="text" placeholder="Color, instalación, plazo…" autocomplete="off"></label>
+    <input class="lista-trampa" id="listaWeb" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="lista-acepto"><input id="listaAcepto" type="checkbox"><span>Acepto que IS Performance use estos datos para contactarme por esta cotización (<a href="https://innovaservi.cl/isgestion/privacidad/" target="_blank" rel="noopener">privacidad</a>).</span></label>
     <div class="lista-total"><span>Referencial</span><b id="listaTotal">$0</b></div>
+    <p class="lista-error" id="listaError" role="alert" hidden></p>
     <button class="bt bt-naranja bt-ancho" id="listaEnviar" type="button">Pedir cotización por WhatsApp</button>
     <p class="lista-nota">Precios netos de referencia: te confirmamos precio, stock y plazo antes de cualquier compra.</p>
   </div>
@@ -141,9 +148,9 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="js/comun.js?v=202612132331"></script>
-<script src="js/datos.js?v=202612132331"></script>
-<script src="js/reservar.js?v=202612132331" defer></script>
-<script src="js/tienda.js?v=202612132331"></script>
+<script src="js/comun.js?v=202612141259"></script>
+<script src="js/datos.js?v=202612141259"></script>
+<script src="js/reservar.js?v=202612141259" defer></script>
+<script src="js/tienda.js?v=202612141259"></script>
 </body>
 </html>

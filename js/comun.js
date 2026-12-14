@@ -7,6 +7,9 @@
   const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const WA = '56985615636';
   const AGENDA = 'https://innovaservi.cl/isgestion/agenda/?t=26d16ce996fa86cb3906b4c52876706215706f1aee4caa46';
+  // Solicitudes de cotización a ISgestión (Cotizaciones → Solicitudes de IS Performance; enlace público de la empresa)
+  const SOLICITUD = 'https://qipfzftvojxfsecjqdzh.supabase.co/functions/v1/cot-solicitud';
+  const SOLICITUD_T = '524a081342bdbb7496506844f9d9847374c688cbbab697ca';
   const pesos = (n) => '$' + Math.round(n).toLocaleString('es-CL');
   const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const slug = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -366,10 +369,43 @@
       if (me) lista.cambiar(me.dataset.menos, -1);
       if (q) lista.quitar(q.dataset.quitar);
     });
-    $('#listaEnviar')?.addEventListener('click', () => {
+    // Datos de contacto recordados en este navegador (solo para no volver a escribirlos)
+    try {
+      const c = JSON.parse(localStorage.getItem('isp_contacto') || '{}');
+      if ($('#listaNombre') && c.nombre) $('#listaNombre').value = c.nombre;
+      if ($('#listaTel') && c.telefono) $('#listaTel').value = c.telefono;
+    } catch {}
+    $('#listaEnviar')?.addEventListener('click', async () => {
+      const bt = $('#listaEnviar'), err = $('#listaError');
       const items = lista.get(), veh = $('#listaVeh').value.trim(), nota = $('#listaNota').value.trim();
-      const txt = `Hola IS Performance, quiero cotizar:\n${items.map((i) => `• ${i.qty > 1 ? i.qty + ' × ' : ''}${i.nombre}`).join('\n')}${veh ? `\nMi camioneta: ${veh}` : ''}${nota ? `\nNota: ${nota}` : ''}`;
-      open(wa(txt), '_blank', 'noopener');
+      const nombre = $('#listaNombre').value.trim(), telefono = $('#listaTel').value.trim();
+      const error = (t) => { err.textContent = t; err.hidden = !t; };
+      if (nombre.length < 2) { error('Escribe tu nombre para enviarte la cotización.'); $('#listaNombre').focus(); return; }
+      if (telefono.replace(/\D/g, '').length < 8) { error('Escribe tu teléfono (9 dígitos) para contactarte.'); $('#listaTel').focus(); return; }
+      if (!$('#listaAcepto').checked) { error('Marca la casilla para que podamos contactarte.'); return; }
+      error('');
+      try { localStorage.setItem('isp_contacto', JSON.stringify({ nombre, telefono })); } catch {}
+      const lineas = items.map((i) => `• ${i.qty > 1 ? i.qty + ' × ' : ''}${i.nombre}${i.precio ? ` (desde ${pesos(i.precio)} + IVA)` : ''}`);
+      // WhatsApp se abre ya (si se abre después de esperar, el navegador lo bloquea) y se le pone la dirección al final
+      const ventana = open('', '_blank');
+      if (ventana) ventana.opener = null;
+      bt.disabled = true; const textoBt = bt.textContent; bt.textContent = 'Enviando…';
+      let codigo = '';
+      try {
+        const r = await fetch(SOLICITUD, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            t: SOLICITUD_T, servicio: 'Equipamiento (tienda web)', nombre, telefono, privacidad: true,
+            sitio_web: $('#listaWeb').value,
+            detalle: `${lineas.join('\n')}${veh ? `\nCamioneta: ${veh}` : ''}${nota ? `\nNota: ${nota}` : ''}\nDesde: ${location.href}`,
+          }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.codigo) codigo = j.codigo;
+      } catch { /* sin conexión con ISgestión: igual sigue por WhatsApp */ }
+      bt.disabled = false; bt.textContent = textoBt;
+      const txt = `Hola IS Performance, soy ${nombre} y quiero cotizar${codigo ? ` (solicitud ${codigo})` : ''}:\n${lineas.join('\n')}${veh ? `\nMi camioneta: ${veh}` : ''}${nota ? `\nNota: ${nota}` : ''}`;
+      if (ventana) ventana.location.href = wa(txt); else location.href = wa(txt);
     });
     addEventListener('storage', (e) => { if (e.key === 'isp_cotizacion') pintarLista(); });
     pintarLista();

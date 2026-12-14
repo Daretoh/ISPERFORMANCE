@@ -598,6 +598,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lista-total span { color: #6a6b74; font-weight: 600; }
 .lista-total b { font-size: 1.4rem; font-weight: 900; font-variant-numeric: tabular-nums; }
 .lista-nota { font-size: .76rem; color: #8a8b93; margin: 12px 0 0; }
+.lista-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lista-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.lista-acepto { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 0; font-size: .8rem; line-height: 1.4; color: #6a6b74; cursor: pointer; }
+.lista-acepto input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--naranja); }
+.lista-acepto a { color: var(--tinta); text-decoration: underline; }
+.lista-error { margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: rgba(255, 110, 0, .1); color: #a34700; font-size: .85rem; font-weight: 600; }
+.lista-enviado { margin: 0 0 12px; font-size: .85rem; color: #6a6b74; }
+@media (max-width: 420px) { .lista-dos { grid-template-columns: 1fr; gap: 0; } }
 .aviso-flota {
   position: fixed; z-index: 130; left: 50%; bottom: 26px; transform: translate(-50%, 140%); display: flex; align-items: center; gap: 16px;
   padding: 10px 10px 10px 20px; border-radius: 999px; background: var(--tinta); color: #fff; box-shadow: 0 20px 40px -14px rgba(0,0,0,.6), inset 0 0 0 1px var(--linea);
