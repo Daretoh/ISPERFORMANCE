@@ -19,7 +19,7 @@
     const p = todos.find((x) => x.id === id) || todos.find((x) => x.uuid === id);
     if (!p) {
       ficha.removeAttribute('aria-busy');
-      ficha.innerHTML = `<div class="t-vacio f-noesta"><h1 class="titulo-l">No encontramos ese producto</h1><p>Puede que ya no esté en el catálogo. Revisa la tienda o escríbenos.</p><a class="bt bt-naranja" href="productos.html">Ir a la tienda</a></div>`;
+      ficha.innerHTML = `<div class="t-vacio f-noesta"><h1 class="titulo-l">No encontramos ese producto</h1><p>Puede que ya no esté en el catálogo. Revisa la tienda o escríbenos.</p><a class="bt bt-naranja" href="productos">Ir a la tienda</a></div>`;
       return;
     }
     document.title = `${p.nombre} · IS Performance`;
@@ -28,7 +28,7 @@
     const datos = [['Garantía', p.garantia], ['Material', p.material], ['Procedencia', p.procedencia]].filter((d) => d[1]);
     ficha.removeAttribute('aria-busy');
     ficha.innerHTML = `
-      <nav class="miga" aria-label="Ruta"><a href="productos.html">Tienda</a><span>/</span><a href="productos.html?cat=${encodeURIComponent(p.cat)}">${esc(p.cat)}</a><span>/</span><b>${esc(p.nombre)}</b></nav>
+      <nav class="miga" aria-label="Ruta"><a href="productos">Tienda</a><span>/</span><a href="productos?cat=${encodeURIComponent(p.cat)}">${esc(p.cat)}</a><span>/</span><b>${esc(p.nombre)}</b></nav>
       <div class="f-grid">
         <div class="f-galeria">
           <figure class="f-foto" ${fotos.length ? 'data-cursor="Ampliar"' : ''}>

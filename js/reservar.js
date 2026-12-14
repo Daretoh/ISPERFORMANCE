@@ -74,7 +74,7 @@
         <div class="res-el-cab"><b>Lo que elegiste</b>${el.talla ? `<span>${esc(el.talla.nombre)} · talla ${el.talla.id}</span>` : ''}</div>
         <ul>${el.sel.map((s) => `<li><span>${esc(s.nombre)}</span><b>${s.precio ? pesos(s.precio) : 'A cotizar'}</b></li>`).join('')}</ul>
         ${el.total ? `<div class="res-el-total"><span>Total referencial</span><b>${pesos(el.total)}</b></div>` : ''}
-        <a class="res-cambiar" href="${location.pathname.endsWith('detailing.html') ? '#servicios' : 'index.html#cotizar'}" data-cerrar-res>Cambiar servicios</a>
+        <a class="res-cambiar" href="${/\/detailing(\.html)?$/.test(location.pathname) ? '#servicios' : './#cotizar'}" data-cerrar-res>Cambiar servicios</a>
       </div>` : `<p class="res-intro">Elige el servicio, el día y la hora. Te confirmamos por WhatsApp.</p>`}
       <form id="resForm" novalidate>
         <label class="lista-campo"><span>Servicio principal</span>

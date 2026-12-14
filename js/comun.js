@@ -177,7 +177,7 @@
   const precioHtml = (p) => p.precio ? `${p.varia ? 'Desde ' : ''}${pesos(p.precio)}<small>+ IVA</small>` : 'Cotizar';
   function tarjeta(p, i = 0, conCalce = false) {
     const c = conCalce ? calce(p) : '';
-    return `<a class="prod" href="producto.html?id=${encodeURIComponent(p.id)}" style="animation-delay:${Math.min(i, 8) * 45}ms">
+    return `<a class="prod" href="producto?id=${encodeURIComponent(p.id)}" style="animation-delay:${Math.min(i, 8) * 45}ms">
       <div class="prod-foto">${p.fotos[0] ? `<img src="${esc(p.fotos[0])}" alt="${esc(p.nombre)}" loading="lazy">` : '<div class="prod-sinfoto"></div>'}${p.fotos[1] ? `<img src="${esc(p.fotos[1])}" alt="" loading="lazy">` : ''}${p.sec ? `<span class="prod-sec">${esc(p.sec)}</span>` : ''}${c ? `<span class="prod-calce ${c}">${c === 'si' ? 'Le queda a tu camioneta' : 'Consulta si le queda'}</span>` : ''}</div>
       <div class="prod-txt"><small>${esc(p.cat)}${p.marca ? ' · ' + esc(p.marca) : ''}</small><h4>${esc(p.nombre)}</h4>
         <div class="prod-precio"><b>${precioHtml(p)}</b><button class="prod-mas${lista.tiene(p.id) ? ' en-lista' : ''}" type="button" data-agregar="${esc(p.id)}" aria-label="Agregar ${esc(p.nombre)} a la cotización">${lista.tiene(p.id) ? LISTO : MAS}</button></div></div>
@@ -223,13 +223,13 @@
     if (!cuerpo) return;
     $('#listaVeh').value = $('#listaVeh').value || vehiculo.texto();
     if (!items.length) {
-      cuerpo.innerHTML = `<div class="lista-vacia"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><p>Tu cotización está vacía.</p><a class="bt bt-linea" href="productos.html">Ver la tienda</a></div>`;
+      cuerpo.innerHTML = `<div class="lista-vacia"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><p>Tu cotización está vacía.</p><a class="bt bt-linea" href="productos">Ver la tienda</a></div>`;
       $('#listaPie').hidden = true; return;
     }
     $('#listaPie').hidden = false;
     cuerpo.innerHTML = items.map((i) => `<div class="lista-item">
-      <a href="producto.html?id=${encodeURIComponent(i.id)}" class="lista-foto">${i.imagen ? `<img src="${esc(i.imagen)}" alt="">` : ''}</a>
-      <div class="lista-txt"><a href="producto.html?id=${encodeURIComponent(i.id)}">${esc(i.nombre)}</a><span>${i.precio ? 'Desde ' + pesos(i.precio) + ' + IVA' : 'Precio a cotizar'}</span>
+      <a href="producto?id=${encodeURIComponent(i.id)}" class="lista-foto">${i.imagen ? `<img src="${esc(i.imagen)}" alt="">` : ''}</a>
+      <div class="lista-txt"><a href="producto?id=${encodeURIComponent(i.id)}">${esc(i.nombre)}</a><span>${i.precio ? 'Desde ' + pesos(i.precio) + ' + IVA' : 'Precio a cotizar'}</span>
         <div class="lista-cant"><button data-menos="${esc(i.id)}" aria-label="Uno menos">−</button><b>${i.qty || 1}</b><button data-mas="${esc(i.id)}" aria-label="Uno más">+</button><button class="lista-quitar" data-quitar="${esc(i.id)}">Quitar</button></div></div>
     </div>`).join('');
     const total = items.reduce((a, i) => a + (i.precio || 0) * (i.qty || 1), 0);

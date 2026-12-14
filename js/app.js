@@ -157,7 +157,7 @@
     const lista = filtrados(false);
     animarNumero($('#bTotal'), lista.length);
     const veh = vehiculo.texto();
-    $('#verTienda').href = 'productos.html' + (catEq ? '?cat=' + encodeURIComponent(catEq) : '');
+    $('#verTienda').href = 'productos' + (catEq ? '?cat=' + encodeURIComponent(catEq) : '');
     $('#verTienda').textContent = veh ? `Ver todo para ${veh}` : 'Ver toda la tienda';
     riel.innerHTML = lista.length ? lista.map((p, i) => tarjeta(p, i, !!bMarca.value)).join('')
       : `<div class="riel-vacio">Aún no tenemos productos cargados para ${esc(veh || 'esta búsqueda')}. Escríbenos: muchas veces lo conseguimos igual.</div>`;
@@ -169,7 +169,7 @@
       selectores({ marca: bMarca, modelo: bModelo, ano: bAno }, productos, pintarEq);
       pintarEq();
     } catch {
-      riel.innerHTML = '<div class="riel-vacio">No pudimos cargar el catálogo ahora. <a class="naranja" href="productos.html">Abre la tienda</a> o escríbenos por WhatsApp.</div>';
+      riel.innerHTML = '<div class="riel-vacio">No pudimos cargar el catálogo ahora. <a class="naranja" href="productos">Abre la tienda</a> o escríbenos por WhatsApp.</div>';
     }
   }
   new IntersectionObserver(([e], ob) => { if (e.isIntersecting) { cargarEq(); ob.disconnect(); } }, { rootMargin: '800px' }).observe($('#equipamiento'));
