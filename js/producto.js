@@ -38,7 +38,7 @@
           ${fotos.length > 1 ? `<div class="f-miniaturas">${fotos.map((f, i) => `<button type="button" class="${i ? '' : 'activa'}" data-i="${i}" aria-label="Foto ${i + 1}"><img src="${esc(f)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
         </div>
         <div class="f-info">
-          <p class="f-cat">${esc(p.cat)}${p.sec ? ' · ' + esc(p.sec) : ''}</p>
+          <p class="f-cat">${esc(p.tipo || p.cat)}${p.sec ? ' · ' + esc(p.sec) : ''}</p>
           <h1 class="f-nombre">${esc(p.nombre)}</h1>
           ${p.marca ? `<p class="f-marca">Marca <b>${esc(p.marca)}</b></p>` : ''}
           <div class="f-precio"><b id="fPrecio">${p.precio ? (p.varia ? '<small>Desde</small> ' : '') + pesos(p.precio) : 'Precio a cotizar'}</b>${p.precio ? '<span>+ IVA · neto de referencia</span>' : '<span>Te lo cotizamos según tu camioneta</span>'}</div>
@@ -62,6 +62,7 @@
       </div>
 
       <div class="f-detalle">
+        ${p.tipoInfo && (p.tipoInfo.que_es || p.tipoInfo.conviene) ? `<section class="f-bloque f-quees"><h2>Qué es: ${esc(p.tipo)}</h2><div class="f-texto">${p.tipoInfo.que_es ? parrafos(p.tipoInfo.que_es) : ''}${p.tipoInfo.conviene ? `<p class="f-conviene"><b>¿A quién le conviene?</b> ${esc(p.tipoInfo.conviene)}</p>` : ''}</div></section>` : ''}
         ${p.desc ? `<section class="f-bloque"><h2>Descripción</h2><div class="f-texto">${parrafos(p.desc)}</div></section>` : ''}
         ${p.ficha.length ? `<section class="f-bloque"><h2>Ficha técnica</h2><dl class="f-tabla">${p.ficha.map((f) => `<div><dt>${esc(f.e)}</dt><dd>${esc(f.v)}</dd></div>`).join('')}</dl></section>` : ''}
         ${p.videos.length ? `<section class="f-bloque f-ancho"><h2>Videos</h2>${p.videos.map((v) => video(v.url || v)).join('')}</section>` : ''}

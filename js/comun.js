@@ -118,6 +118,7 @@
     promesa = fetch(CATALOGO).then((r) => { if (!r.ok) throw new Error('catálogo ' + r.status); return r.json(); }).then((d) => {
       const cat = Object.fromEntries(d.categorias.map((c) => [c.id, c.nombre]));
       const marca = Object.fromEntries((d.marcas || []).map((m) => [m.id, m]));
+      const tipo = Object.fromEntries((d.tipos || []).map((t) => [t.id, t]));   // qué es cada cosa (ISgestión, Catálogo 006)
       const usados = new Set();
       return d.productos.map((p) => {
         let id = slug(p.nombre) || p.id;
@@ -127,6 +128,7 @@
         return {
           id, uuid: p.id, nombre: p.nombre, cat: cat[p.categoria_id] || 'Accesorios', sec: p.seccion || '',
           marca: marca[p.marca_id]?.nombre || '', marcaLogo: marca[p.marca_id]?.logo || '',
+          tipo: tipo[p.tipo_id]?.nombre || '', tipoInfo: tipo[p.tipo_id] || null,
           desc: p.descripcion || '', ficha: p.ficha || [], garantia: p.garantia || '', material: p.material || '', procedencia: p.procedencia || '',
           fotos: p.fotos || [], videos: p.videos || [], precio: precios.length ? Math.min(...precios) : 0, varia: new Set(precios).size > 1,
           veh: p.versiones.filter((v) => v.marca).map((v) => ({ marca: marcaUnica(v.marca), modelo: String(v.modelo || '').trim(), desde: v.desde || 1990, hasta: v.hasta || ANO_HOY, cabina: v.cabina || '', precio: v.precio || 0 })),
@@ -182,7 +184,7 @@
     const c = conCalce ? calce(p) : '';
     return `<a class="prod" href="producto?id=${encodeURIComponent(p.id)}" style="animation-delay:${Math.min(i, 8) * 45}ms">
       <div class="prod-foto">${p.fotos[0] ? `<img src="${esc(p.fotos[0])}" alt="${esc(p.nombre)}" loading="lazy">` : '<div class="prod-sinfoto"></div>'}${p.fotos[1] ? `<img src="${esc(p.fotos[1])}" alt="" loading="lazy">` : ''}${p.sec ? `<span class="prod-sec">${esc(p.sec)}</span>` : ''}${c ? `<span class="prod-calce ${c}">${c === 'si' ? 'Le queda a tu camioneta' : 'Consulta si le queda'}</span>` : ''}</div>
-      <div class="prod-txt"><small>${esc(p.cat)}${p.marca ? ' · ' + esc(p.marca) : ''}</small><h4>${esc(p.nombre)}</h4>
+      <div class="prod-txt"><small${p.tipoInfo?.resumen ? ` title="${esc(p.tipoInfo.resumen)}"` : ''}>${esc(p.tipo || p.cat)}${p.marca ? ' · ' + esc(p.marca) : ''}</small><h4>${esc(p.nombre)}</h4>
         <div class="prod-precio"><b>${precioHtml(p)}</b><button class="prod-mas${lista.tiene(p.id) ? ' en-lista' : ''}" type="button" data-agregar="${esc(p.id)}" aria-label="Agregar ${esc(p.nombre)} a la cotización">${lista.tiene(p.id) ? LISTO : MAS}</button></div></div>
     </a>`;
   }

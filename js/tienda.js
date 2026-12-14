@@ -10,7 +10,7 @@
   bTexto.value = url.get('q') || '';
   if (url.get('orden')) orden.value = url.get('orden');
 
-  const coincide = (p, q) => !q || q.split(/\s+/).every((w) => sinTilde([p.nombre, p.cat, p.sec, p.marca, p.desc].join(' ')).includes(w));
+  const coincide = (p, q) => !q || q.split(/\s+/).every((w) => sinTilde([p.nombre, p.cat, p.sec, p.marca, p.tipo, p.desc].join(' ')).includes(w));
   function filtrar(ignorarCat) {
     const q = sinTilde(bTexto.value.trim());
     let l = productos.filter((p) => (ignorarCat || !cat || p.cat === cat) && calce(p) !== 'no' && coincide(p, q));

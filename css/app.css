@@ -721,6 +721,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .f-bloque h2 { margin: 0 0 18px; font-size: 1.5rem; font-weight: 800; font-stretch: 112%; font-variation-settings: 'wdth' 112; display: flex; align-items: center; gap: 10px; }
 .f-bloque h2 i { font-style: normal; font-size: .8rem; padding: 3px 10px; border-radius: 999px; background: var(--naranja); }
 .f-texto p { color: #c9c9cf; margin: 0 0 14px; }
+.f-quees { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--naranja) 45%, transparent); }
+.f-conviene { padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--naranja) 10%, transparent); }
+.f-conviene b { color: #fff; margin-right: 4px; }
 .f-tabla { margin: 0; }
 .f-tabla div { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--linea); }
 .f-tabla dt { color: var(--niebla); }
