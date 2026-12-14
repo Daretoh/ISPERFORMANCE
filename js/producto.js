@@ -1,7 +1,7 @@
 /* IS Performance · ficha de producto */
 (() => {
   'use strict';
-  const { $, $$, esc, pesos, catalogo, calce, selectores, tarjeta, vehiculo, wa, arrastre, lista, finoPuntero, FLECHA } = window.ISC;
+  const { $, $$, esc, pesos, catalogo, calce, versionesPara, selectores, tarjeta, vehiculo, wa, arrastre, lista, finoPuntero, FLECHA } = window.ISC;
   const ficha = $('#ficha');
   const id = new URLSearchParams(location.search).get('id') || '';
   const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -67,7 +67,7 @@
         ${p.ficha.length ? `<section class="f-bloque"><h2>Ficha técnica</h2><dl class="f-tabla">${p.ficha.map((f) => `<div><dt>${esc(f.e)}</dt><dd>${esc(f.v)}</dd></div>`).join('')}</dl></section>` : ''}
         ${p.videos.length ? `<section class="f-bloque f-ancho"><h2>Videos</h2>${p.videos.map((v) => video(v.url || v)).join('')}</section>` : ''}
         ${p.veh.length ? `<section class="f-bloque f-ancho"><div class="f-ver-cab"><h2>Camionetas compatibles <i>${p.veh.length}</i></h2><input id="fFiltro" type="search" placeholder="Filtrar por marca o modelo" autocomplete="off"></div>
-          <div class="f-versiones"><table><thead><tr><th>Marca</th><th>Modelo</th><th>Años</th><th>Cabina</th><th>Precio neto</th></tr></thead><tbody id="fVer"></tbody></table></div></section>` : ''}
+          <div class="f-versiones"><table><thead><tr><th>Marca</th><th>Modelo</th><th>Años</th><th>Versión</th><th>Precio neto</th></tr></thead><tbody id="fVer"></tbody></table></div></section>` : ''}
       </div>`;
 
     // galería
@@ -116,9 +116,13 @@
     function pintarCalce() {
       const v = vehiculo.get(), vt = vehiculo.texto(), c = calce(p);
       const res = $('#fRes');
-      const coinc = v.marca ? p.veh.filter((x) => x.marca === v.marca && (!v.modelo || x.modelo === v.modelo) && (!+v.ano || (+v.ano >= x.desde && +v.ano <= x.hasta))) : [];
+      const coinc = versionesPara(p, v);
+      // qué versión es cada opción: "XLT", "Con piso de 3.ª fila"…
+      const cual = (x) => [x.detalle, x.cabina, x.variante].filter(Boolean).join(' · ');
+      const opciones = [...new Set(coinc.map(cual).filter(Boolean))];
       if (!v.marca) res.innerHTML = `<p class="f-res-neutro">Elige tu camioneta y te decimos si este producto le queda.</p>`;
-      else if (c === 'si') res.innerHTML = `<p class="f-res si">${CHECK}<span><b>Sí, le queda a tu ${esc(vt)}.</b>${(() => { const cab = [...new Set(coinc.map((x) => x.cabina).filter(Boolean))]; return v.modelo && cab.length ? ` Versión: ${esc(cab.join(', '))}.` : ''; })()}</span></p>`;
+      else if (c === 'si') res.innerHTML = `<p class="f-res si">${CHECK}<span><b>Sí, le queda a tu ${esc(vt)}.</b>${v.modelo && opciones.length ? ` ${opciones.length > 1 ? 'Opciones' : 'Versión'}: ${esc(opciones.join(' / '))}.` : ''}${coinc.length > 1 && v.modelo ? ' Te confirmamos cuál corresponde a la tuya.' : ''}</span></p>`;
+      else if (c === 'version') res.innerHTML = `<p class="f-res consultar">${ALERTA}<span><b>Le queda solo a esta versión de ${esc(v.marca + ' ' + v.modelo)}: ${esc(opciones.join(' / '))}.</b> Si la tuya es otra, pregúntanos.</span></p>`;
       else if (c === 'consultar') res.innerHTML = `<p class="f-res consultar">${ALERTA}<span><b>Producto sin modelos cargados.</b> Escríbenos y confirmamos si calza en tu ${esc(vt)}.</span></p>`;
       else res.innerHTML = `<p class="f-res no">${ALERTA}<span><b>No tenemos versión cargada para tu ${esc(vt)}.</b> Pregúntanos: a veces existe una equivalente.</span></p>`;
       // precio de la versión que le queda
@@ -131,9 +135,9 @@
       $('#fWa').href = wa(msg); $('#ctaWa').href = wa(msg);
       // tabla de versiones
       const f = (($('#fFiltro') || {}).value || '').toLowerCase();
-      const filas = p.veh.filter((x) => !f || (x.marca + ' ' + x.modelo).toLowerCase().includes(f))
-        .sort((a, b) => a.marca.localeCompare(b.marca, 'es') || a.modelo.localeCompare(b.modelo, 'es') || a.desde - b.desde);
-      if ($('#fVer')) $('#fVer').innerHTML = filas.map((x) => `<tr class="${coinc.includes(x) ? 'tuya' : ''}"><td>${esc(x.marca)}</td><td>${esc(x.modelo)}</td><td>${anos(x)}</td><td>${esc(x.cabina)}</td><td>${x.precio ? pesos(x.precio) : '—'}</td></tr>`).join('') || '<tr><td colspan="5">Sin resultados</td></tr>';
+      const filas = p.veh.filter((x) => !f || (x.marca + ' ' + x.modelo + ' ' + x.detalle).toLowerCase().includes(f))
+        .sort((a, b) => a.marca.localeCompare(b.marca, 'es') || a.modelo.localeCompare(b.modelo, 'es') || a.desde - b.desde || a.detalle.localeCompare(b.detalle, 'es') || a.precio - b.precio);
+      if ($('#fVer')) $('#fVer').innerHTML = filas.map((x) => `<tr class="${coinc.includes(x) ? 'tuya' : ''}"><td>${esc(x.marca)}</td><td>${esc(x.modelo)}</td><td>${anos(x)}</td><td>${esc(cual(x))}</td><td>${x.precio ? pesos(x.precio) : '—'}</td></tr>`).join('') || '<tr><td colspan="5">Sin resultados</td></tr>';
     }
     selectores({ marca: $('#cMarca'), modelo: $('#cModelo'), ano: $('#cAno') }, todos, pintarCalce);
     $('#fFiltro')?.addEventListener('input', pintarCalce);

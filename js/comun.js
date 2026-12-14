@@ -112,6 +112,35 @@
   const MARCAS = { greatwall: 'Great Wall', 'great wall': 'Great Wall', 'mercedes-benz': 'Mercedes-Benz', 'mercedes benz': 'Mercedes-Benz', mercedes: 'Mercedes-Benz', ssangyong: 'SsangYong', ram: 'RAM', jmc: 'JMC', jac: 'JAC', mg: 'MG', byd: 'BYD', bmw: 'BMW' };
   const marcaUnica = (t) => { const x = String(t || '').trim(); return MARCAS[x.toLowerCase()] || x.charAt(0).toUpperCase() + x.slice(1); };
   const ANO_HOY = new Date().getFullYear() + 1;
+  // Modelo base + versión: la lista de Bulder trae "Ranger XLT", "Hilux Revo", "1500 New Body Con Rambox"... como modelos
+  // distintos. La tienda elige por modelo base (Ranger, Hilux, 1500) y muestra la versión aparte.
+  const BASES = {
+    Toyota: ['Hilux', '4 Runner', 'FJ Cruiser', 'Land Cruiser', 'Prado', 'RAV4', 'Tundra', 'Tacoma', 'Yaris Cross'],
+    Ford: ['Ranger', 'F-150', 'Bronco Sport', 'Bronco', 'Maverick', 'Explorer', 'Expedition', 'Edge', 'Territory'],
+    Chevrolet: ['Silverado 1500', 'Silverado', 'Colorado', 'D-Max', 'Suburban', 'Tahoe', 'Traverse', 'Blazer'],
+    RAM: ['1500', '2500', 'Dakota', 'Rampage'],
+    Jeep: ['Gladiator', 'Grand Cherokee L', 'Grand Cherokee', 'Wrangler'],
+    Mitsubishi: ['L-200', 'Outlander'], Nissan: ['NP300', 'Navara', 'Pathfinder', 'X-Trail'],
+    BYD: ['Shark'], Kia: ['Tasman'], Volkswagen: ['Amarok', 'Atlas', 'Tiguan'], Suzuki: ['Jimny', 'Baleno', 'Swift'],
+    Mazda: ['BT-50', 'CX-30', 'CX-5', 'CX-60', 'CX-9', 'CX-90', '3'],
+  };
+  const ALIAS = { 'Mazda|CX5': 'CX-5', 'Mazda|CX9': 'CX-9', 'Porsche|Macann': 'Macan', 'Volkswagen|Tijuan': 'Tiguan', 'Toyota|Fj Cruiser': 'FJ Cruiser' };
+  function partirModelo(marca, texto) {
+    let t = String(texto || '').replace(/\s+/g, ' ').trim();
+    for (const [k, v] of Object.entries(ALIAS)) { const [m, a] = k.split('|'); if (m === marca && (t === a || t.startsWith(a + ' '))) t = v + t.slice(a.length); }
+    const base = (BASES[marca] || []).find((b) => t.toLowerCase() === b.toLowerCase() || t.toLowerCase().startsWith(b.toLowerCase() + ' '));
+    const r = base ? { modelo: base === 'Silverado' ? 'Silverado 1500' : base, detalle: t.slice(base.length).trim() }
+      : (([, a, b]) => (a ? { modelo: a, detalle: b } : { modelo: t, detalle: '' }))(t.match(/^(.+?)\s+((?:Con|Sin|Cabina|No)\b.*)$/) || []);
+    // "Revo", "JT", "New Body", "Classic", "JK/JL" son la generación (ya la separa el año): no son otra versión
+    r.extra = r.detalle.replace(/\b(Revo|JT|JK|JL|New Body|Classic|2 y 4 Puertas)\b/gi, '').replace(/\s+/g, ' ').trim();
+    return r;
+  }
+  // Versiones de un producto que calzan con la camioneta elegida
+  function versionesPara(p, v = vehiculo.get()) {
+    if (!v.marca) return [];
+    const a = +v.ano;
+    return p.veh.filter((x) => x.marca === v.marca && (!v.modelo || x.modelo === v.modelo) && (!a || (a >= x.desde && a <= x.hasta)));
+  }
   let promesa = null;
   function catalogo() {
     if (promesa) return promesa;
@@ -131,7 +160,7 @@
           tipo: tipo[p.tipo_id]?.nombre || '', tipoInfo: tipo[p.tipo_id] || null,
           desc: p.descripcion || '', ficha: p.ficha || [], garantia: p.garantia || '', material: p.material || '', procedencia: p.procedencia || '',
           fotos: p.fotos || [], videos: p.videos || [], precio: precios.length ? Math.min(...precios) : 0, varia: new Set(precios).size > 1,
-          veh: p.versiones.filter((v) => v.marca).map((v) => ({ marca: marcaUnica(v.marca), modelo: String(v.modelo || '').trim(), desde: v.desde || 1990, hasta: v.hasta || ANO_HOY, cabina: v.cabina || '', precio: v.precio || 0 })),
+          veh: p.versiones.filter((v) => v.marca).map((v) => { const marca = marcaUnica(v.marca); return { marca, ...partirModelo(marca, v.modelo), variante: v.variante || '', desde: v.desde || 1990, hasta: v.hasta || ANO_HOY, cabina: v.cabina || '', precio: v.precio || 0 }; }),
         };
       });
     });
@@ -146,12 +175,17 @@
     set(v) { localStorage.setItem('isp_vehiculo', JSON.stringify(v || {})); },
     texto(v = vehiculo.get()) { return [v.marca, v.modelo, v.ano].filter(Boolean).join(' '); },
   };
-  // 'si' le queda; 'consultar' sin camionetas cargadas (universal); 'no' no le queda
+  // 'si' le queda; 'version' le queda solo a una versión (Raptor, Con Rambox…): confirmar; 'consultar' sin camionetas
+  // cargadas (universal); 'no' no le queda
   function calce(p, v = vehiculo.get()) {
     if (!v.marca) return 'si';
     if (!p.veh.length) return 'consultar';
-    const a = +v.ano;
-    return p.veh.some((x) => x.marca === v.marca && (!v.modelo || x.modelo === v.modelo) && (!a || (a >= x.desde && a <= x.hasta))) ? 'si' : 'no';
+    const c = versionesPara(p, v);
+    if (!c.length) return 'no';
+    if (!v.modelo || c.some((x) => !x.extra)) return 'si';
+    // "Con Rambox" y "Sin Rambox" juntos cubren todas las versiones
+    const ex = new Set(c.map((x) => x.extra.toLowerCase()));
+    return [...ex].some((e) => e.startsWith('con ') && ex.has('sin ' + e.slice(4))) ? 'si' : 'version';
   }
   // Selectores marca → modelo → año que comparten la camioneta recordada
   function selectores({ marca, modelo, ano }, productos, alCambiar) {
@@ -182,16 +216,15 @@
   // Precio de la tarjeta: con camioneta elegida, el de sus versiones (no el más barato de todo el producto)
   function precioPara(p, v = vehiculo.get()) {
     if (!v.marca || !p.veh.length) return { precio: p.precio, varia: p.varia };
-    const a = +v.ano;
-    const ps = p.veh.filter((x) => x.marca === v.marca && (!v.modelo || x.modelo === v.modelo) && (!a || (a >= x.desde && a <= x.hasta))).map((x) => x.precio).filter((x) => x > 0);
+    const ps = versionesPara(p, v).map((x) => x.precio).filter((x) => x > 0);
     return ps.length ? { precio: Math.min(...ps), varia: new Set(ps).size > 1 } : { precio: p.precio, varia: p.varia };
   }
   const precioHtml = (p) => p.precio ? `${p.varia ? 'Desde ' : ''}${pesos(p.precio)}<small>+ IVA</small>` : 'Cotizar';
   function tarjeta(p, i = 0, conCalce = false) {
     const c = conCalce ? calce(p) : '';
-    const pr = c === 'si' ? precioPara(p) : p;
+    const pr = c === 'si' || c === 'version' ? precioPara(p) : p;
     return `<a class="prod" href="producto?id=${encodeURIComponent(p.id)}" style="animation-delay:${Math.min(i, 8) * 45}ms">
-      <div class="prod-foto">${p.fotos[0] ? `<img src="${esc(p.fotos[0])}" alt="${esc(p.nombre)}" loading="lazy">` : '<div class="prod-sinfoto"></div>'}${p.fotos[1] ? `<img src="${esc(p.fotos[1])}" alt="" loading="lazy">` : ''}${p.sec ? `<span class="prod-sec">${esc(p.sec)}</span>` : ''}${c ? `<span class="prod-calce ${c}">${c === 'si' ? 'Le queda a tu camioneta' : 'Consulta si le queda'}</span>` : ''}</div>
+      <div class="prod-foto">${p.fotos[0] ? `<img src="${esc(p.fotos[0])}" alt="${esc(p.nombre)}" loading="lazy">` : '<div class="prod-sinfoto"></div>'}${p.fotos[1] ? `<img src="${esc(p.fotos[1])}" alt="" loading="lazy">` : ''}${p.sec ? `<span class="prod-sec">${esc(p.sec)}</span>` : ''}${c ? `<span class="prod-calce ${c}">${c === 'si' ? 'Le queda a tu camioneta' : c === 'version' ? 'Según la versión' : 'Consulta si le queda'}</span>` : ''}</div>
       <div class="prod-txt"><small${p.tipoInfo?.resumen ? ` title="${esc(p.tipoInfo.resumen)}"` : ''}>${esc(p.tipo || p.cat)}${p.marca ? ' · ' + esc(p.marca) : ''}</small><h4>${esc(p.nombre)}</h4>
         <div class="prod-precio"><b>${precioHtml(pr)}</b><button class="prod-mas${lista.tiene(p.id) ? ' en-lista' : ''}" type="button" data-agregar="${esc(p.id)}" aria-label="Agregar ${esc(p.nombre)} a la cotización">${lista.tiene(p.id) ? LISTO : MAS}</button></div></div>
     </a>`;
@@ -222,7 +255,8 @@
     tiene(id) { return lista.get().some((x) => x.id === id); },
     agregar(p) {
       const items = lista.get(), x = items.find((i) => i.id === p.id);
-      if (x) x.qty = (x.qty || 1) + 1; else items.push({ id: p.id, nombre: p.nombre, imagen: p.fotos?.[0] || p.imagen || '', precio: p.precio || 0, qty: 1 });
+      const pr = p.veh ? precioPara(p) : p;   // con camioneta elegida, su precio
+      if (x) x.qty = (x.qty || 1) + 1; else items.push({ id: p.id, nombre: p.nombre, imagen: p.fotos?.[0] || p.imagen || '', precio: pr.precio || 0, varia: !!pr.varia, qty: 1 });
       lista.guardar(items); aviso(`<b>${esc(p.nombre)}</b> quedó en tu cotización`, true);
     },
     cambiar(id, d) { const items = lista.get(), x = items.find((i) => i.id === id); if (!x) return; x.qty = Math.max(0, (x.qty || 1) + d); lista.guardar(items.filter((i) => i.qty > 0)); },
@@ -242,7 +276,7 @@
     $('#listaPie').hidden = false;
     cuerpo.innerHTML = items.map((i) => `<div class="lista-item">
       <a href="producto?id=${encodeURIComponent(i.id)}" class="lista-foto">${i.imagen ? `<img src="${esc(i.imagen)}" alt="">` : ''}</a>
-      <div class="lista-txt"><a href="producto?id=${encodeURIComponent(i.id)}">${esc(i.nombre)}</a><span>${i.precio ? 'Desde ' + pesos(i.precio) + ' + IVA' : 'Precio a cotizar'}</span>
+      <div class="lista-txt"><a href="producto?id=${encodeURIComponent(i.id)}">${esc(i.nombre)}</a><span>${i.precio ? (i.varia === false ? '' : 'Desde ') + pesos(i.precio) + ' + IVA' : 'Precio a cotizar'}</span>
         <div class="lista-cant"><button data-menos="${esc(i.id)}" aria-label="Uno menos">−</button><b>${i.qty || 1}</b><button data-mas="${esc(i.id)}" aria-label="Uno más">+</button><button class="lista-quitar" data-quitar="${esc(i.id)}">Quitar</button></div></div>
     </div>`).join('');
     const total = items.reduce((a, i) => a + (i.precio || 0) * (i.qty || 1), 0);
@@ -395,7 +429,7 @@
       if (!$('#listaAcepto').checked) { error('Marca la casilla para que podamos contactarte.'); return; }
       error('');
       try { localStorage.setItem('isp_contacto', JSON.stringify({ nombre, telefono })); } catch {}
-      const lineas = items.map((i) => `• ${i.qty > 1 ? i.qty + ' × ' : ''}${i.nombre}${i.precio ? ` (desde ${pesos(i.precio)} + IVA)` : ''}`);
+      const lineas = items.map((i) => `• ${i.qty > 1 ? i.qty + ' × ' : ''}${i.nombre}${i.precio ? ` (${i.varia === false ? '' : 'desde '}${pesos(i.precio)} + IVA)` : ''}`);
       // WhatsApp se abre ya (si se abre después de esperar, el navegador lo bloquea) y se le pone la dirección al final
       const ventana = open('', '_blank');
       if (ventana) ventana.opener = null;
@@ -428,5 +462,5 @@
     set(v) { localStorage.setItem('isp_detailing', JSON.stringify(v || {})); },
   };
 
-  window.ISC = { $, $$, finoPuntero, sinMovimiento, WA, AGENDA, pesos, esc, slug, sinTilde, wa, FLECHA, MAS, LISTO, techo, catalogo, ordenar, vehiculo, calce, selectores, tarjeta, precioHtml, animarNumero, arrastre, lista, aviso, abrirLista, detailing };
+  window.ISC = { $, $$, finoPuntero, sinMovimiento, WA, AGENDA, pesos, esc, slug, sinTilde, wa, FLECHA, MAS, LISTO, techo, catalogo, ordenar, vehiculo, calce, versionesPara, selectores, tarjeta, precioHtml, animarNumero, arrastre, lista, aviso, abrirLista, detailing };
 })();
