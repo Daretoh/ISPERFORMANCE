@@ -1,7 +1,7 @@
 /* IS Performance · inicio "La luz hexagonal" (lo común está en comun.js) */
 (() => {
   'use strict';
-  const { $, $$, finoPuntero, sinMovimiento, WA, pesos, esc, techo, catalogo, ordenar, calce, selectores, tarjeta, animarNumero, arrastre, vehiculo } = window.ISC;
+  const { $, $$, finoPuntero, sinMovimiento, WA, pesos, esc, techo, catalogo, ordenar, ordenarCats, calce, selectores, tarjeta, animarNumero, arrastre, vehiculo } = window.ISC;
 
   /* ============ Carga e intro ============ */
   const carga = $('#carga'), cargaN = $('#cargaN');
@@ -149,7 +149,7 @@
       .sort((x, y) => (calce(x) === 'si' ? 0 : 1) - (calce(y) === 'si' ? 0 : 1));
   }
   function pintarEq() {
-    const base = filtrados(true), cats = ordenar(base.map((p) => p.cat));
+    const base = filtrados(true), cats = ordenarCats(base.map((p) => p.cat));
     if (catEq && !cats.includes(catEq)) catEq = '';
     $('#chips').innerHTML = `<button class="chip${catEq ? '' : ' activo'}" data-c="">Todo<i>${base.length}</i></button>` +
       cats.map((c) => `<button class="chip${c === catEq ? ' activo' : ''}" data-c="${esc(c)}">${esc(c)}<i>${base.filter((p) => p.cat === c).length}</i></button>`).join('');

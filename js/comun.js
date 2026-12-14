@@ -141,12 +141,13 @@
     const a = +v.ano;
     return p.veh.filter((x) => x.marca === v.marca && (!v.modelo || x.modelo === v.modelo) && (!a || (a >= x.desde && a <= x.hasta)));
   }
-  let promesa = null, listaPacks = [];
+  let promesa = null, listaPacks = [], ordenCat = [];
   const packs = () => catalogo().then(() => listaPacks);
   function catalogo() {
     if (promesa) return promesa;
     promesa = fetch(CATALOGO).then((r) => { if (!r.ok) throw new Error('catálogo ' + r.status); return r.json(); }).then((d) => {
       const cat = Object.fromEntries(d.categorias.map((c) => [c.id, c.nombre]));
+      ordenCat = d.categorias.map((c) => c.nombre);   // la base las manda en el orden de ISgestión
       const marca = Object.fromEntries((d.marcas || []).map((m) => [m.id, m]));
       const tipo = Object.fromEntries((d.tipos || []).map((t) => [t.id, t]));   // qué es cada cosa (ISgestión, Catálogo 006)
       const usados = new Set();
@@ -174,6 +175,9 @@
     return promesa;
   }
   const ordenar = (a) => [...new Set(a)].filter(Boolean).sort((x, y) => x.localeCompare(y, 'es'));
+  // Categorías en el orden de ISgestión (Catálogo → orden); las que no vienen, al final por nombre
+  const pos = (c) => { const i = ordenCat.indexOf(c); return i < 0 ? 1e6 : i; };
+  const ordenarCats = (a) => ordenar(a).sort((x, y) => pos(x) - pos(y));
 
   // Camioneta elegida: se recuerda entre páginas
   const vehiculo = {
@@ -474,5 +478,5 @@
     set(v) { localStorage.setItem('isp_detailing', JSON.stringify(v || {})); },
   };
 
-  window.ISC = { $, $$, finoPuntero, sinMovimiento, WA, AGENDA, pesos, esc, slug, sinTilde, wa, FLECHA, MAS, LISTO, techo, catalogo, ordenar, vehiculo, calce, versionesPara, precioPara, packs, selectores, tarjeta, precioHtml, animarNumero, arrastre, lista, aviso, abrirLista, detailing };
+  window.ISC = { $, $$, finoPuntero, sinMovimiento, WA, AGENDA, pesos, esc, slug, sinTilde, wa, FLECHA, MAS, LISTO, techo, catalogo, ordenar, ordenarCats, vehiculo, calce, versionesPara, precioPara, packs, selectores, tarjeta, precioHtml, animarNumero, arrastre, lista, aviso, abrirLista, detailing };
 })();

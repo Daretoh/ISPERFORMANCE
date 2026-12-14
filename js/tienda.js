@@ -1,7 +1,7 @@
 /* IS Performance · tienda completa */
 (() => {
   'use strict';
-  const { $, $$, esc, sinTilde, techo, catalogo, packs, ordenar, calce, precioPara, pesos, selectores, tarjeta, animarNumero, vehiculo, wa, lista } = window.ISC;
+  const { $, $$, esc, sinTilde, techo, catalogo, packs, ordenar, ordenarCats, calce, precioPara, pesos, selectores, tarjeta, animarNumero, vehiculo, wa, lista } = window.ISC;
   techo($('#hexTienda'), { horizonte: .5, encender: 1100, intensidad: .85 });
 
   const grid = $('#grid'), bTexto = $('#bTexto'), orden = $('#orden');
@@ -30,7 +30,7 @@
     history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : ''));
   }
   function pintar() {
-    const base = filtrar(true), cats = ordenar(base.map((p) => p.cat));
+    const base = filtrar(true), cats = ordenarCats(base.map((p) => p.cat));
     if (cat && !cats.includes(cat) && productos.length) cat = '';
     $('#chips').innerHTML = `<button class="chip${cat ? '' : ' activo'}" data-c="">Todo<i>${base.length}</i></button>` +
       cats.map((c) => `<button class="chip${c === cat ? ' activo' : ''}" data-c="${esc(c)}">${esc(c)}<i>${base.filter((p) => p.cat === c).length}</i></button>`).join('');
