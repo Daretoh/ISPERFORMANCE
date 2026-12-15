@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>IS Performance · Para empresas</title>
+<meta property="og:title" content="IS Performance · Para empresas"><meta property="og:image" content="https://isperformance.cl/media/compartir.jpg">
+<style>html,body{height:100%;margin:0;background:#111216;color:#fff;font:600 18px/1.5 system-ui,sans-serif}body{display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}</style></head>
+<body><p id="m">Abriendo la presentación…</p><script>
+(async () => {
+  const c = location.hash.slice(1), m = document.getElementById('m');
+  if (c[0] !== 'k') { m.textContent = 'El enlace está incompleto. Pide a IS Performance que te lo envíe de nuevo.'; return; }
+  try {
+    const r = await fetch('p.bin', { cache: 'no-cache' }); if (!r.ok) throw 0;
+    const d = new Uint8Array(await r.arrayBuffer()), b = Uint8Array.from(atob(c.slice(1).replace(/-/g, '+').replace(/_/g, '/')), (x) => x.charCodeAt(0));
+    const k = await crypto.subtle.importKey('raw', b, 'AES-GCM', false, ['decrypt']);
+    const z = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, k, d.slice(12));
+    const h = await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    document.open(); document.write(h); document.close();
+  } catch { m.textContent = 'No se pudo abrir. Revisa tu conexión o que el enlace esté completo.'; }
+})();
+</script></body></html>
