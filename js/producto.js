@@ -1,9 +1,10 @@
 /* IS Performance · ficha de producto */
 (() => {
   'use strict';
-  const { $, $$, esc, pesos, catalogo, calce, versionesPara, selectores, tarjeta, vehiculo, wa, arrastre, lista, finoPuntero, FLECHA } = window.ISC;
+  const { $, $$, esc, pesos, catalogo, calce, versionesPara, selectores, tarjeta, vehiculo, wa, arrastre, lista, finoPuntero, FLECHA, medir } = window.ISC;
   const ficha = $('#ficha');
-  const id = new URLSearchParams(location.search).get('id') || '';
+  const propia = document.body.dataset.producto || '';   // página propia del producto (tienda/<producto>, hecha por generar.mjs)
+  const id = propia || new URLSearchParams(location.search).get('id') || '';
   const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const ALERTA = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>';
   const parrafos = (t) => esc(t).split(/\n{2,}/).map((x) => `<p>${x.replace(/\n/g, '<br>')}</p>`).join('');
@@ -22,8 +23,11 @@
       ficha.innerHTML = `<div class="t-vacio f-noesta"><h1 class="titulo-l">No encontramos ese producto</h1><p>Puede que ya no esté en el catálogo. Revisa la tienda o escríbenos.</p><a class="bt bt-naranja" href="productos">Ir a la tienda</a></div>`;
       return;
     }
-    document.title = `${p.nombre} · IS Performance`;
-    $('meta[name="description"]').content = (p.desc || `${p.nombre}: ${p.cat} para tu camioneta.`).slice(0, 155);
+    document.body.dataset.uuid = p.uuid;
+    medir('producto', { producto: p.uuid });
+    if (!propia) document.title = `${p.nombre} · IS Performance`;
+    if (!propia && window.ISC_PAGINAS?.has(p.id)) document.head.insertAdjacentHTML('beforeend', `<link rel="canonical" href="https://isperformance.cl/tienda/${p.id}">`);
+    if (!propia) $('meta[name="description"]').content = (p.desc || `${p.nombre}: ${p.cat} para tu camioneta.`).slice(0, 155);
     const fotos = p.fotos.length ? p.fotos : [];
     const datos = [['Garantía', p.garantia], ['Material', p.material], ['Procedencia', p.procedencia]].filter((d) => d[1]);
     ficha.removeAttribute('aria-busy');
@@ -131,7 +135,7 @@
         const min = Math.min(...conPrecio.map((x) => x.precio)), varia = new Set(conPrecio.map((x) => x.precio)).size > 1;
         $('#fPrecio').innerHTML = (varia ? '<small>Desde</small> ' : '') + pesos(min);
       } else $('#fPrecio').innerHTML = p.precio ? (p.varia ? '<small>Desde</small> ' : '') + pesos(p.precio) : 'Precio a cotizar';
-      const msg = `Hola IS Performance, me interesa: ${p.nombre}${vt ? `\nMi camioneta: ${vt}` : ''}\n¿Tienen stock y cuál sería el precio con instalación?\n${location.href}`;
+      const msg = `Hola IS Performance, me interesa: ${p.nombre}${vt ? `\nMi camioneta: ${vt}` : ''}\n¿Tienen stock y cuál sería el precio con instalación?\n${propia ? location.origin + location.pathname : location.href}`;
       $('#fWa').href = wa(msg); $('#ctaWa').href = wa(msg);
       // tabla de versiones
       const f = (($('#fFiltro') || {}).value || '').toLowerCase();
@@ -158,6 +162,7 @@
     if (window.gsap && !window.ISC.sinMovimiento) gsap.from(['.miga', '.f-galeria', '.f-info > *'], { y: 24, opacity: 0, duration: .9, ease: 'expo.out', stagger: .05 });
   }).catch(() => {
     ficha.removeAttribute('aria-busy');
+    if (propia) return;   // queda lo que ya trae la página
     ficha.innerHTML = `<div class="t-vacio f-noesta"><h1 class="titulo-l">No pudimos cargar el producto</h1><p>Revisa tu conexión e inténtalo de nuevo.</p><button class="bt bt-naranja" type="button" onclick="location.reload()">Reintentar</button></div>`;
   });
 })();

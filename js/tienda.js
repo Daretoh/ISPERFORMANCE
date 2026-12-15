@@ -1,7 +1,7 @@
 /* IS Performance · tienda completa */
 (() => {
   'use strict';
-  const { $, $$, esc, sinTilde, techo, catalogo, packs, ordenar, ordenarCats, calce, precioPara, pesos, selectores, tarjeta, animarNumero, vehiculo, wa, lista } = window.ISC;
+  const { $, $$, esc, sinTilde, techo, catalogo, packs, ordenar, ordenarCats, calce, precioPara, pesos, selectores, tarjeta, animarNumero, vehiculo, wa, lista, medir, rutaProducto } = window.ISC;
   techo($('#hexTienda'), { horizonte: .5, encender: 1100, intensidad: .85 });
 
   const grid = $('#grid'), bTexto = $('#bTexto'), orden = $('#orden');
@@ -9,6 +9,7 @@
   let productos = [], listaPacks = [], cat = url.get('cat') || '', sel;
   const elegidos = {};   // pack → grupo → producto que eligió el cliente (si no, el más barato para su camioneta)
   bTexto.value = url.get('q') || '';
+  if (url.get('marca')) vehiculo.set({ marca: url.get('marca'), modelo: url.get('modelo') || '' });   // desde las páginas por camioneta
   if (url.get('orden')) orden.value = url.get('orden');
 
   const coincide = (p, q) => !q || q.split(/\s+/).every((w) => sinTilde([p.nombre, p.cat, p.sec, p.marca, p.tipo, p.desc].join(' ')).includes(w));
@@ -73,7 +74,7 @@
       <div class="packs-grid">${ks.map(({ k, a }) => `<article class="pack" data-pack="${esc(k.id)}">
         <header>${k.descuento ? `<span class="pack-dcto">${k.descuento} % dcto.</span>` : ''}<h3>${esc(k.nombre)}</h3>${k.resumen ? `<p>${esc(k.resumen)}</p>` : ''}</header>
         <div class="pack-partes">${a.partes.map((x) => `<label class="pack-parte"><span>${esc(x.g)}</span>
-          ${x.ops.length > 1 ? `<select data-grupo="${esc(x.g)}">${x.ops.map((o) => `<option value="${esc(o.id)}"${o.id === x.p.id ? ' selected' : ''}>${esc(o.nombre)}</option>`).join('')}</select>` : `<a href="producto?id=${encodeURIComponent(x.p.id)}">${esc(x.p.nombre)}</a>`}
+          ${x.ops.length > 1 ? `<select data-grupo="${esc(x.g)}">${x.ops.map((o) => `<option value="${esc(o.id)}"${o.id === x.p.id ? ' selected' : ''}>${esc(o.nombre)}</option>`).join('')}</select>` : `<a href="${rutaProducto(x.p.id)}">${esc(x.p.nombre)}</a>`}
           <b>${x.pr.precio ? `${x.pr.varia ? 'desde ' : ''}${pesos(x.pr.precio)}` : 'a cotizar'}</b></label>`).join('')}</div>
         <footer><div class="pack-total">${a.suma ? `${k.descuento ? `<s>${pesos(a.suma)}</s>` : ''}<b>${a.varia ? 'Desde ' : ''}${pesos(a.total)}<small>+ IVA</small></b>${a.falta ? '<small>más las partes a cotizar</small>' : ''}` : '<b>Precio a cotizar</b>'}</div>
           <button class="bt bt-naranja" type="button" data-agregar-pack="${esc(k.id)}">Agregar pack</button></footer>
@@ -95,7 +96,10 @@
   });
 
   $('#chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; cat = b.dataset.c; pintar(); });
-  let tq; bTexto.addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(pintar, 160); });
+  let tq, tm; bTexto.addEventListener('input', () => {
+    clearTimeout(tq); tq = setTimeout(pintar, 160);
+    clearTimeout(tm); tm = setTimeout(() => { const t = bTexto.value.trim(); if (t.length > 2) medir('buscar', { detalle: t }); }, 1800);
+  });
   orden.addEventListener('change', pintar);
 
   Promise.all([catalogo(), packs()]).then(([p, k]) => {

@@ -1,0 +1,29 @@
+name: Páginas de la tienda
+
+# Cada noche rehace las páginas por producto y por camioneta con lo que está activo en ISgestión (precios, fotos, modelos).
+# Solo toca tienda/, camionetas/, js/paginas.js, sitemap.xml y robots.txt. Si no cambió nada, no guarda nada.
+on:
+  schedule:
+    - cron: '30 8 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  paginas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: mkdir -p /tmp/sharp && cd /tmp/sharp && npm init -y >/dev/null && npm i sharp@0.34
+      - run: node scripts/generar.mjs .
+        env:
+          SHARP_DE: /tmp/sharp
+      - run: |
+          git config user.name "ISgestión"
+          git config user.email "noreply@github.com"
+          git add tienda camionetas js/paginas.js sitemap.xml robots.txt
+          git diff --cached --quiet || (git commit -m "Tienda: páginas al día con el catálogo" && git push)
