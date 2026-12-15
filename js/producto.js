@@ -1,7 +1,7 @@
 /* IS Performance · ficha de producto */
 (() => {
   'use strict';
-  const { $, $$, esc, pesos, catalogo, calce, versionesPara, selectores, tarjeta, vehiculo, wa, arrastre, lista, finoPuntero, FLECHA, medir } = window.ISC;
+  const { $, $$, esc, pesos, catalogo, calce, versionesPara, selectores, tarjeta, vehiculo, wa, arrastre, lista, finoPuntero, FLECHA, medir, stockHtml } = window.ISC;
   const ficha = $('#ficha');
   const propia = document.body.dataset.producto || '';   // página propia del producto (tienda/<producto>, hecha por generar.mjs)
   const id = propia || new URLSearchParams(location.search).get('id') || '';
@@ -45,6 +45,7 @@
           <p class="f-cat">${esc(p.tipo || p.cat)}${p.sec ? ' · ' + esc(p.sec) : ''}</p>
           <h1 class="f-nombre">${esc(p.nombre)}</h1>
           ${p.marca ? `<p class="f-marca">Marca <b>${esc(p.marca)}</b></p>` : ''}
+          ${stockHtml(p)}
           <div class="f-precio"><b id="fPrecio">${p.precio ? (p.varia ? '<small>Desde</small> ' : '') + pesos(p.precio) : 'Precio a cotizar'}</b>${p.precio ? '<span>+ IVA · neto de referencia</span>' : '<span>Te lo cotizamos según tu camioneta</span>'}</div>
 
           <div class="f-calce">
@@ -135,7 +136,7 @@
         const min = Math.min(...conPrecio.map((x) => x.precio)), varia = new Set(conPrecio.map((x) => x.precio)).size > 1;
         $('#fPrecio').innerHTML = (varia ? '<small>Desde</small> ' : '') + pesos(min);
       } else $('#fPrecio').innerHTML = p.precio ? (p.varia ? '<small>Desde</small> ' : '') + pesos(p.precio) : 'Precio a cotizar';
-      const msg = `Hola IS Performance, me interesa: ${p.nombre}${vt ? `\nMi camioneta: ${vt}` : ''}\n¿Tienen stock y cuál sería el precio con instalación?\n${propia ? location.origin + location.pathname : location.href}`;
+      const msg = `Hola IS Performance, me interesa: ${p.nombre}${vt ? `\nMi camioneta: ${vt}` : ''}\n${p.enStock ? '¿Cuál sería el precio con instalación?' : '¿Cuánto demora y cuál sería el precio con instalación?'}\n${propia ? location.origin + location.pathname : location.href}`;
       $('#fWa').href = wa(msg); $('#ctaWa').href = wa(msg);
       // tabla de versiones
       const f = (($('#fFiltro') || {}).value || '').toLowerCase();

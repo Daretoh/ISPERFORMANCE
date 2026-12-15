@@ -31,7 +31,7 @@ const caja = {
 };
 caja.window = caja;
 vm.runInNewContext(leer('js/comun.js'), caja, { filename: 'comun.js' });
-const { catalogo, vehiculo, calce, precioPara, versionesPara, tarjeta, ordenarCats, pesos, esc, slug, wa } = caja.ISC;
+const { catalogo, vehiculo, calce, precioPara, versionesPara, tarjeta, stockHtml, ordenarCats, pesos, esc, slug, wa } = caja.ISC;
 
 const todos = await catalogo();
 if (todos.length < 50) throw new Error(`El catálogo trae solo ${todos.length} productos: no se toca nada.`);
@@ -100,7 +100,7 @@ for (const p of todos) {
     ...(p.foto ? { image: [`${SITIO}/${p.foto}`] } : {}), ...(limpio(p.desc || p.tipoInfo?.que_es) ? { description: corta(p.desc || p.tipoInfo.que_es, 500) } : {}),
     ...(p.marca ? { brand: { '@type': 'Brand', name: p.marca } } : {}),
     // neto, igual que lo que muestra la página ("+ IVA")
-    ...(p.precio ? { offers: { '@type': 'Offer', url: `${SITIO}/${ruta}`, price: p.precio, priceCurrency: 'CLP', itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: 'IS Performance' },
+    ...(p.precio ? { offers: { '@type': 'Offer', url: `${SITIO}/${ruta}`, price: p.precio, priceCurrency: 'CLP', itemCondition: 'https://schema.org/NewCondition', ...(p.enStock == null ? {} : { availability: `https://schema.org/${p.enStock ? 'InStock' : 'BackOrder'}` }), seller: { '@type': 'Organization', name: 'IS Performance' },
       priceSpecification: { '@type': 'UnitPriceSpecification', price: p.precio, priceCurrency: 'CLP', valueAddedTaxIncluded: false } } } : {}) };
   const cuerpo = `<main class="ficha" id="ficha">
       <nav class="miga" aria-label="Ruta"><a href="productos">Tienda</a><span>/</span><a href="productos?cat=${encodeURIComponent(p.cat)}">${esc(p.cat)}</a><span>/</span><b>${esc(p.nombre)}</b></nav>
@@ -110,6 +110,7 @@ for (const p of todos) {
           <p class="f-cat">${esc(p.tipo || p.cat)}${p.sec ? ' · ' + esc(p.sec) : ''}</p>
           <h1 class="f-nombre">${esc(p.nombre)}</h1>
           ${p.marca ? `<p class="f-marca">Marca <b>${esc(p.marca)}</b></p>` : ''}
+          ${stockHtml(p)}
           <div class="f-precio"><b>${p.precio ? (p.varia ? '<small>Desde</small> ' : '') + pesos(p.precio) : 'Precio a cotizar'}</b>${p.precio ? '<span>+ IVA · neto de referencia</span>' : '<span>Te lo cotizamos según tu camioneta</span>'}</div>
           <div class="f-bts"><a class="bt bt-naranja" href="${esc(wa(`Hola IS Performance, me interesa: ${p.nombre}\n${SITIO}/${ruta}`))}" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
         </div>
